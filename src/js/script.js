@@ -15,6 +15,10 @@
   const home = document.querySelector('.in-index');
   const menu = home?.querySelector('#navigation .menu-level-1');
   if (!menu || menu.querySelector('.ag-jump')) return;
+  const services = menu.querySelector(':scope > .menu-item-785');
+  const shop = menu.querySelector(':scope > .menu-item-705');
+  if (services) menu.prepend(services);
+  if (shop) menu.append(shop);
   const first = menu.firstElementChild;
   for (const [label, href] of [['Domov', '/'], ['O nás', '#ag-about'], ['Realizácie', '#ag-projects']]) {
     if (href !== '/' && !home.querySelector(href)) continue;
@@ -28,7 +32,7 @@
     link.textContent = label;
     if (href === '/') link.setAttribute('aria-current', 'page');
     li.append(link);
-    menu.insertBefore(li, first);
+    menu.insertBefore(li, href === '#ag-projects' && services ? services.nextElementSibling : first);
   }
 })();
 
@@ -40,7 +44,15 @@
     const items = [...slider.querySelectorAll('.carousel-inner > .item')];
     if (items.length < 2 || !items.every(item => item.querySelector('.ag-hero'))) return;
     const native = $(slider);
+    slider.removeAttribute('data-ride');
     native.carousel('pause');
+    slider.classList.remove('slide');
+    function warm(index) {
+      const image = items[index].querySelector('.ag-hero img');
+      if (!image || image.loading !== 'lazy') return;
+      image.fetchPriority = 'low';
+      image.loading = 'eager';
+    }
     const controls = document.createElement('div');
     controls.className = 'ag-controls';
     let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,6 +79,8 @@
       items.forEach((item, index) => {
         bars[index].setAttribute('aria-pressed', String(item.classList.contains('active')));
       });
+      const current = items.findIndex(item => item.classList.contains('active'));
+      if (current >= 0) warm((current + 1) % items.length);
       schedule();
     }
     function move(target) {
@@ -75,7 +89,7 @@
       if (typeof target === 'number' && items[target].classList.contains('active')) return;
       native.carousel(target);
     }
-    const bars = items.map((item, index) => button('Zobraziť snímku ' + (index + 1) + ': ' + item.querySelector('h2')?.textContent || '', '', () => move(index), 'ag-bar'));
+    const bars = items.map((item, index) => button('Zobraziť snímku ' + (index + 1) + ': ' + (item.querySelector('h2')?.textContent || ''), '', () => move(index), 'ag-bar'));
     const play = button('', '', () => { paused = !paused; update(); }, 'ag-play');
     button('Predchádzajúca snímka', '←', () => move('prev'));
     button('Nasledujúca snímka', '→', () => move('next'));
@@ -90,6 +104,6 @@
     document.addEventListener('visibilitychange', schedule);
     update();
   }
-  if (document.readyState === 'complete') setup();
+  if (window.jQuery?.fn?.carousel) setup();
   else window.addEventListener('load', setup, { once: true });
 })();

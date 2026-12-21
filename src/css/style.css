@@ -128,21 +128,20 @@
 .in-index #footer a:hover {text-decoration:underline}
 .in-index #footer .custom-footer {padding:46px 0}
 @media(min-width:768px){
-  .in-index #header,.in-index #header #navigation,.in-index #header .navigation-in,.in-index #header .menu-level-1>li>a {background:white;color:var(--ag-green);border:none}
-  .in-index #header .menu-level-1 {display:flex;justify-content:center;align-items:center}
-  .in-index #header .menu-level-1>li>a {font:500 15px/1.4 "DM Sans",sans-serif;min-height:44px;display:flex;align-items:center;padding:0 clamp(8px,1vw,18px);text-transform:none}
-  .in-index #header .menu-level-1>li>a:is(:hover,[aria-current]) {text-decoration:underline;text-underline-offset:8px}
-  .in-index #header .menu-level-1>.menu-item-705>a {color:white;background:var(--ag-green);border-radius:6px}
-  .in-index #header .menu-item-705 {order:8}
-  .in-index #header .menu-item-785 {order:-1}
-  .in-index #header .ag-jump:nth-child(-n+2) {order:-2}
+  .in-index #header,.in-index #header #navigation,.in-index #header .navigation-in,.in-index #header #navigation .menu-level-1>li>a {background:white;color:var(--ag-green);border:none}
+  .in-index #header #navigation .menu-level-1 {display:flex;justify-content:flex-start;align-items:center}
+  .in-index #header #navigation.fitted .menu-level-1 {justify-content:center}
+  .in-index #header .menu-helper {top:76px;height:44px;background:white;color:var(--ag-green)}
+  .in-index #header #navigation .menu-level-1>li>a {font:500 15px/1.4 "DM Sans",sans-serif;min-height:44px;display:flex;align-items:center;padding:0 clamp(8px,1vw,18px);text-transform:none}
+  .in-index #header #navigation .menu-level-1>li>a:is(:hover,[aria-current]) {text-decoration:underline;text-underline-offset:8px}
+  .in-index #header #navigation .menu-level-1>.menu-item-705>a {color:white;background:var(--ag-green);border-radius:6px}
   .in-index #header .header-top {height:76px}
   .in-index #header .site-name img {max-height:54px}
   .in-index #header .search-form button {background:var(--ag-green)}
   .in-index #header #navigation {height:52px}
 }
 @media(max-width:991px){
-  .in-index #header .menu-level-1>li>a {font-size:14px;padding-inline:7px}
+  .in-index #header #navigation .menu-level-1>li>a {font-size:14px;padding-inline:7px}
   .in-index .ag-machines a {padding:14px}
 }
 @media(max-width:768px){
@@ -169,7 +168,8 @@
   .in-index #header .search {grid-area:1/3;width:100%;padding:0}
   .in-index #header .navigation-buttons {grid-area:1/4;width:100%;padding:0}
   .in-index #header .cart-price.visible-lg-inline-block {display:none!important}
-  .in-index #header .menu-level-1>li>a {padding-inline:10px}
+  .in-index #header #navigation .menu-level-1>li>a {padding-inline:10px}
+  .in-index #header .menu-helper {top:18px;right:calc(254px + 24px + 20px)}
   .in-index #header .search-input {min-width:0;padding-inline:9px}
 }
 @media(min-width:390px) and (max-width:768px){
@@ -204,9 +204,10 @@
 .in-index #carousel .ag-hero a {display:inline-flex;align-items:center;background:white;color:#14231b;padding:14px 24px;font:500 16px/24px "DM Sans",sans-serif;white-space:pre-wrap;text-decoration:none}
 .in-index #carousel .ag-hero a:hover {background:#f2f4f0}
 .in-index #carousel.ag-ready :is(.carousel-indicators,.carousel-control) {display:none}
-.in-index #carousel.ag-ready .carousel-inner>.item {left:0;transform:none;transition:opacity .6s ease;opacity:0}
-.in-index #carousel.ag-ready .carousel-inner>.item:is(.active,.next.left,.prev.right) {opacity:1}
-.in-index #carousel.ag-ready .carousel-inner>.active:is(.left,.right) {opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .in-index #carousel.ag-ready .carousel-inner>.item.active {animation:ag-reveal .18s ease-out}
+}
+@keyframes ag-reveal {from{opacity:.68}to{opacity:1}}
 .in-index .ag-controls {
   position:absolute;z-index:5;bottom:var(--ag-bottom);left:var(--ag-inset);right:var(--ag-inset);
   border-top:1px solid #ffffff40;padding-top:20px;display:flex;align-items:center;gap:8px;
@@ -236,7 +237,7 @@
   .in-index .ag-controls .ag-bar[aria-pressed=true] {width:30px}
 }
 @media(prefers-reduced-motion:reduce){
-  .in-index #carousel.ag-ready .carousel-inner>.item,.in-index .ag-controls .ag-bar {transition:none}
+  .in-index .ag-controls .ag-bar {transition:none}
 }
 .in-index .ag-play::before {content:"";width:10px;height:13px;border-inline:3px solid currentColor}
 .in-index .ag-play.ag-paused::before {width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
