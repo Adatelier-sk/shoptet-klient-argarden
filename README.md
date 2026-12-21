@@ -10,7 +10,7 @@ Všetky HTML súbory nižšie sú v shoptet/. V editore zdrojového HTML vždy n
 
 1. Carousel 01 už je vložený. Pridaj samostatné textové bannery carousel-02 až carousel-04.
 2. Uvítací text nahraď súborom uvitaci-text.html. Pôvodný blok obsahuje aj štatistiky, ktoré návrh neobsahuje. Ak ich chceš ponechať, pri úprave ich zachovaj.
-3. Banner služieb č. 77 nahraď obsahom banner-77.html. Realizácie a požičovňa sú oddelené v návrhu realizacie-pozicovna.html.
+3. Banner služieb č. 77 nahraď obsahom banner-77.html. Realizácie a požičovňa sú už súčasťou bannera. Ak máš vložené všetky služby, stačí za ne pridať realizacie-pozicovna.html iba raz.
 4. Stredový banner kategórií č. 60 nahraď obsahom banner-60.html. Postup spolupráce a kontakt sú už súčasťou tohto bannera.
 5. Posledná konkurenčná výhoda má znieť „Vyskúšajte pred kúpou“ a „Najprv si požičiate, potom sa rozhodnete o kúpe.“
 

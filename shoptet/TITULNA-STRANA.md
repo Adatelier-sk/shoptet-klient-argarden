@@ -79,7 +79,7 @@ Pred zmenami si ulož pôvodný obsah. V HEAD a BODY vymeň iba hash v existujú
 </section>
 ```
 
-## Banner 77 – nahradiť celý banner služieb
+## Banner 77 – služby, realizácie a požičovňa techniky
 
 ```html
 <section class="adtl-sluzby" id="ag-services">
@@ -137,6 +137,52 @@ Pred zmenami si ulož pôvodný obsah. V HEAD a BODY vymeň iba hash v existujú
       <h3>Údržba záhrad</h3>
       <p>Pravidelná starostlivosť pre zdravú a krásnu záhradu.</p>
       <span>Zistiť viac →</span>
+    </a>
+  </div>
+</section>
+
+<section id="ag-projects" class="ag-extra">
+  <small>Realizácie</small>
+  <h2>Skutočné záhrady, skutočné príbehy</h2>
+  <div class="ag-project-info">
+    <div>
+      <h3>Overené projekty priebežne dopĺňame</h3>
+      <p>V portfóliu zverejňujeme výhradne skutočné dokončené realizácie našej firmy. Aktuálne pripravujeme výber nových projektov. Radi vám ukážeme konkrétne postupy pri osobnej konzultácii.</p>
+    </div>
+    <a href="/kontakty/">Dohodnúť konzultáciu →</a>
+  </div>
+</section>
+
+<section id="ag-rental" class="ag-extra">
+  <div class="ag-rental-head">
+    <div>
+      <small>Požičovňa techniky</small>
+      <h2>Správny stroj na každú prácu.</h2>
+      <p>Potrebujete techniku na jeden deň alebo na celý projekt? Pozrite si našu požičovňu a vyberte si vybavenie podľa práce, ktorú plánujete.</p>
+    </div>
+    <a href="/pozicovna-naradia/">Prejsť do požičovne →</a>
+  </div>
+  <div class="ag-machines">
+    <a href="/podna-freza-5800r--kultivator/">
+      <img src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/shop/big/407_313-motorova-podna-freza-5800r.jpg?ff=1&amp;x=1024&amp;y=1024&amp;q=85&amp;ts=6ae1f121&amp;sg=38cb01fe" alt="" loading="lazy">
+      <small>Príprava pôdy</small>
+      <h3>Pôdna fréza 5800R (kultivátor)</h3>
+      <p>Na prekyprenie pôdy pred výsadbou alebo založením trávnika.</p>
+      <span>Detail →</span>
+    </a>
+    <a href="/billy-goat-profesionalny-vertikutator/">
+      <img src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/shop/big/401_508-billy-goat-profesionalny-vertikutator.jpg?ff=1&amp;x=1024&amp;y=1024&amp;q=85&amp;ts=6ae1ee98&amp;sg=38cb01fe" alt="" loading="lazy">
+      <small>Starostlivosť o trávnik</small>
+      <h3>Billy Goat profesionálny vertikutátor</h3>
+      <p>Na odstránenie plsti a machu z trávnika.</p>
+      <span>Detail →</span>
+    </a>
+    <a href="/zakladac-travnika---spatna-freza/">
+      <img src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/shop/big/425_514-image-1787835892380.jpg?ff=1&amp;x=1024&amp;y=1024&amp;q=85&amp;ts=6ae1f3ab&amp;sg=38cb01fe" alt="" loading="lazy">
+      <small>Zakladanie trávnika</small>
+      <h3>Zakladač trávnika – spätná fréza</h3>
+      <p>Na prípravu a úpravu pôdy pri zakladaní trávnika.</p>
+      <span>Detail →</span>
     </a>
   </div>
 </section>
