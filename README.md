@@ -4,7 +4,7 @@ Spusti npm install a npm run build (Python 3, Node a esbuild). Pred publikovaní
 
 ## Testovacia titulná strana
 
-Ulož si pôvodné HTML. V editore uprav len hash existujúcich odkazov podľa head.html a body.html. Predošlá verzia be09622a562ea48d7a3539cc2c5e20c2496a34fd. Pri návrate obnov aj pôvodný obsah bannerov.
+Ulož si pôvodné HTML. V editore uprav len hash existujúcich odkazov podľa head.html a body.html. Predošlá verzia 446ad68c75166aff13edc18dd034830c402cd0e3. Pri návrate obnov aj pôvodný obsah bannerov.
 
 Všetky HTML súbory nižšie sú v shoptet/. V editore zdrojového HTML vždy nahrádzajú celý obsah konkrétneho bloku.
 
