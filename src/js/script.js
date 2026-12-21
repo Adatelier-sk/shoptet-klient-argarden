@@ -14,7 +14,8 @@
 (() => {
   const home = document.querySelector('.in-index');
   const profile = document.querySelector('#ag-profile');
-  if (!home && !profile) return;
+  const contact = document.querySelector('#ag-contact');
+  if (!home && !profile && !contact) return;
   const menu = document.querySelector('#navigation .menu-level-1');
   if (!menu || menu.querySelector('.ag-jump')) return;
   const services = menu.querySelector(':scope > .menu-item-785');
@@ -23,7 +24,7 @@
   if (shop) menu.append(shop);
   const first = menu.firstElementChild;
   const about = '/o-nas/';
-  const projects = profile ? '/#ag-projects' : '#ag-projects';
+  const projects = home ? '#ag-projects' : '/#ag-projects';
   for (const [label, href] of [['Domov', '/'], ['O nás', about], ['Realizácie', projects]]) {
     if (href.startsWith('#') && !home?.querySelector(href)) continue;
     if (label === 'O nás' && menu.querySelector('a[href="/o-nas/"],a[href="/o-nas"]')) continue;
@@ -35,7 +36,7 @@
     link.setAttribute('role', 'menuitem');
     link.href = href;
     link.textContent = label;
-    if (href === (profile ? '/o-nas/' : '/')) link.setAttribute('aria-current', 'page');
+    if (href === (profile ? '/o-nas/' : contact ? '/kontakty/' : '/')) link.setAttribute('aria-current', 'page');
     li.append(link);
     menu.insertBefore(li, href === projects && services ? services.nextElementSibling : first);
   }

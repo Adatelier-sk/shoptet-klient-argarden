@@ -19,3 +19,7 @@ Súbory za-sluzby a za-kategorie sú staršie čiastkové bloky. Nevkladaj ich d
 ## O nás
 
 Vytvor stránku O nás s adresou /o-nas/ a vlož shoptet/o-nas.html do zdrojového HTML. Pred zmenou odkazu na titulnej strane over funkčnosť novej adresy. V uvítacom texte zmeň tlačidlo podľa shoptet/uvitaci-text.html. Navigácia odkazuje priamo na /o-nas/ nezávisle od tlačidla v uvítacom texte a rešpektuje aj existujúcu položku Shoptetu.
+
+## Kontakty
+
+Na existujúcej stránke /kontakty/ nahraď celý HTML obsah súborom shoptet/kontakty.html. Značka #FORM[code=contact]# vloží natívny formulár Shoptetu vrátane súhlasu a validácie. Telefón a adresa sú prevzaté z doterajšej stránky. Po vložení skontroluj vykreslenie a prijatie testovacej správy so schválením používateľa.
