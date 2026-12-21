@@ -142,7 +142,7 @@ Pred zmenami si ulož pôvodný obsah. V HEAD a BODY vymeň iba hash v existujú
 </section>
 ```
 
-## Banner 60 – kategórie
+## Banner 60 – kategórie, postup spolupráce a konzultácia
 
 ```html
 <section id="mainkat-tools-section" class="mainkat-tools-section" aria-labelledby="ag-tools-title">
@@ -160,6 +160,26 @@ Pred zmenami si ulož pôvodný obsah. V HEAD a BODY vymeň iba hash v existujú
     <a href="/zavlahove-systemy/">Zavlažovanie</a>
     <a href="/zahradne-rucne-naradie/">Sekery a kladivá</a>
     <a href="/eshop/">Ochranné pomôcky</a>
+  </div>
+</section>
+
+<section class="ag-process" aria-labelledby="ag-process-title">
+  <small>Postup spolupráce</small>
+  <h2 id="ag-process-title">Jednoduchá cesta k vašej vysnívanej záhrade</h2>
+  <ol class="ag-steps">
+    <li><h3>Konzultácia</h3><p>Preberieme vaše predstavy a možnosti.</p></li>
+    <li><h3>Návrh riešenia</h3><p>Pripravíme plán na mieru.</p></li>
+    <li><h3>Realizácia</h3><p>Postaráme sa o profesionálne vykonanie.</p></li>
+    <li><h3>Starostlivosť</h3><p>Pomôžeme záhrade zostať krásnou aj v budúcnosti.</p></li>
+  </ol>
+</section>
+
+<section class="ag-consult" aria-labelledby="ag-consult-title">
+  <h2 id="ag-consult-title">Poďme vytvoriť vašu záhradu.</h2>
+  <p>Povedzte nám o vašom pozemku alebo projekte. Pripravíme vecný návrh postupu bez zbytočných záväzkov.</p>
+  <div>
+    <a href="/kontakty/">Mám záujem o konzultáciu</a>
+    <a href="/realizacia-zahrad/">Realizácia záhrad</a>
   </div>
 </section>
 ```
