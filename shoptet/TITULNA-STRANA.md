@@ -82,31 +82,64 @@ Pred zmenami si ulož pôvodný obsah. V HEAD a BODY vymeň iba hash v existujú
 ## Banner 77 – nahradiť celý banner služieb
 
 ```html
-<section class="adtl-sluzby"><p>Služby</p><h2>Čo pre vašu záhradu zabezpečíme</h2><a href="/nase-sluzby/">Všetky služby →</a><div class="adtl-sluzby-track"><a class="adtl-sluzby-row" href="/realizacia-zahrad/"><div class="adtl-sluzby-media"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/realizacie/realizacia.jpg" alt=""></div><div class="adtl-sluzby-text"><h3>Realizácia záhrad</h3><p>Kompletné riešenia od návrhu až po realizáciu.</p><span>Zistiť viac →</span></div></a>
-<a class="adtl-sluzby-row" href="/terenne-upravy/"><div class="adtl-sluzby-media"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/realizacie/terenne-upravy.jpg" alt=""></div><div class="adtl-sluzby-text"><h3>Terénne úpravy</h3><p>Zrovnanie terénu, výkopy, svahy a spevnené plochy.</p><span>Zistiť viac →</span></div></a>
-<a class="adtl-sluzby-row" href="/travniky/"><div class="adtl-sluzby-media"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/realizacie/travniky.jpg" alt=""></div><div class="adtl-sluzby-text"><h3>Trávniky</h3><p>Výsev, pokládka a profesionálna starostlivosť.</p><span>Zistiť viac →</span></div></a>
-<a class="adtl-sluzby-row" href="/zavlahove-systemy/"><div class="adtl-sluzby-media"><img loading="lazy" src="https://ar-garden.ai.studio/src/assets/images/service_irrigation_system_1794558417198.jpg" alt=""></div><div class="adtl-sluzby-text"><h3>Závlahové systémy</h3><p>Premyslené zavlažovanie pre zdravú záhradu.</p><span>Zistiť viac →</span></div></a>
-<a class="adtl-sluzby-row" href="/jazierka-a-vodne-prvky/"><div class="adtl-sluzby-media"><img loading="lazy" src="https://ar-garden.ai.studio/src/assets/images/service_garden_pond_1794558417354.jpg" alt=""></div><div class="adtl-sluzby-text"><h3>Jazierka a vodné prvky</h3><p>Prírodná krása, pokoj a harmónia vo vašej záhrade.</p><span>Zistiť viac →</span></div></a>
-<a class="adtl-sluzby-row" href="/zelene-strechy/"><div class="adtl-sluzby-media"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/realizacie/zelena-strecha.jpg" alt=""></div><div class="adtl-sluzby-text"><h3>Zelené strechy</h3><p>Ekologické a moderné riešenie pre vaše domy.</p><span>Zistiť viac →</span></div></a>
-<a class="adtl-sluzby-row" href="/3d-navrhy-a-vizualizacie/"><div class="adtl-sluzby-media"><img loading="lazy" src="https://ar-garden.ai.studio/src/assets/images/service_3d_visualization_1794558416500.jpg" alt=""></div><div class="adtl-sluzby-text"><h3>3D návrhy a vizualizácie</h3><p>Realistický pohľad na vašu budúcu záhradu.</p><span>Zistiť viac →</span></div></a>
-<a class="adtl-sluzby-row" href="/udrzba-zahrad/"><div class="adtl-sluzby-media"><img loading="lazy" src="https://ar-garden.ai.studio/src/assets/images/service_garden_maintenance_1794558416394.jpg" alt=""></div><div class="adtl-sluzby-text"><h3>Údržba záhrad</h3><p>Pravidelná starostlivosť pre zdravú a krásnu záhradu.</p><span>Zistiť viac →</span></div></a>
-</div></section>
-<section id="ag-projects" class="ag-extra">
-  <p>Realizácie</p>
-  <h2>Skutočné záhrady, skutočné príbehy</h2>
-  <h3>Overené projekty priebežne dopĺňame</h3>
-  <p>V portfóliu zverejňujeme výhradne skutočné dokončené realizácie našej firmy. Aktuálne pripravujeme výber nových projektov. Radi vám ukážeme konkrétne postupy pri osobnej konzultácii.</p>
-  <a href="/kontakty/">Dohodnúť konzultáciu →</a>
+<section class="adtl-sluzby" id="ag-services">
+  <div class="ag-services-head">
+    <div><small>Služby</small><h2>Čo pre vašu záhradu zabezpečíme</h2></div>
+    <a href="/nase-sluzby/">Všetky služby →</a>
+  </div>
+  <div class="ag-services-grid">
+    <a href="/realizacia-zahrad/">
+      <img src="/user/documents/upload/realizacie/realizacia.jpg" alt="" loading="lazy">
+      <h3>Realizácia záhrad</h3>
+      <p>Kompletné riešenia od návrhu až po realizáciu.</p>
+      <span>Detail služby →</span>
+    </a>
+    <a href="/terenne-upravy/">
+      <img src="/user/documents/upload/realizacie/terenne-upravy.jpg" alt="" loading="lazy">
+      <h3>Terénne úpravy</h3>
+      <p>Zrovnanie terénu, výkopy, svahy a spevnené plochy.</p>
+      <span>Detail služby →</span>
+    </a>
+  </div>
+  <div class="ag-services-grid">
+    <a href="/travniky/">
+      <img src="/user/documents/upload/realizacie/travniky.jpg" alt="" loading="lazy">
+      <h3>Trávniky</h3>
+      <p>Výsev, pokládka a profesionálna starostlivosť.</p>
+      <span>Zistiť viac →</span>
+    </a>
+    <a href="/zavlahove-systemy/">
+      <img src="https://ar-garden.ai.studio/src/assets/images/service_irrigation_system_1794558417198.jpg" alt="" loading="lazy">
+      <h3>Závlahové systémy</h3>
+      <p>Premyslené zavlažovanie pre zdravú záhradu.</p>
+      <span>Zistiť viac →</span>
+    </a>
+    <a href="/jazierka-a-vodne-prvky/">
+      <img src="https://ar-garden.ai.studio/src/assets/images/service_garden_pond_1794558417354.jpg" alt="" loading="lazy">
+      <h3>Jazierka a vodné prvky</h3>
+      <p>Prírodná krása, pokoj a harmónia vo vašej záhrade.</p>
+      <span>Zistiť viac →</span>
+    </a>
+    <a href="/zelene-strechy/">
+      <img src="/user/documents/upload/realizacie/zelena-strecha.jpg" alt="" loading="lazy">
+      <h3>Zelené strechy</h3>
+      <p>Ekologické a moderné riešenie pre vaše domy.</p>
+      <span>Zistiť viac →</span>
+    </a>
+    <a href="/3d-navrhy-a-vizualizacie/">
+      <img src="https://ar-garden.ai.studio/src/assets/images/service_3d_visualization_1794558416500.jpg" alt="" loading="lazy">
+      <h3>3D návrhy a vizualizácie</h3>
+      <p>Realistický pohľad na vašu budúcu záhradu.</p>
+      <span>Zistiť viac →</span>
+    </a>
+    <a href="/udrzba-zahrad/">
+      <img src="https://ar-garden.ai.studio/src/assets/images/service_garden_maintenance_1794558416394.jpg" alt="" loading="lazy">
+      <h3>Údržba záhrad</h3>
+      <p>Pravidelná starostlivosť pre zdravú a krásnu záhradu.</p>
+      <span>Zistiť viac →</span>
+    </a>
+  </div>
 </section>
-<section class="ag-extra">
-  <p>Požičovňa techniky</p>
-  <h2>Správny stroj na každú prácu.</h2>
-  <p>Potrebujete techniku na jeden deň alebo na celý projekt? Pozrite si našu požičovňu a vyberte si vybavenie podľa práce, ktorú plánujete.</p>
-  <a href="/pozicovna-naradia/">Prejsť do požičovne →</a>
-<div class="ag-machines"><a href="/podna-freza-5800r--kultivator/"><img src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/shop/big/407_313-motorova-podna-freza-5800r.jpg?ff=1&amp;x=1024&amp;y=1024&amp;q=85&amp;ts=6ae1f121&amp;sg=38cb01fe" loading="lazy" alt=""><strong>Pôdna fréza 5800R (kultivátor)</strong><span>Detail →</span></a>
-<a href="/billy-goat-profesionalny-vertikutator/"><img src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/shop/big/401_508-billy-goat-profesionalny-vertikutator.jpg?ff=1&amp;x=1024&amp;y=1024&amp;q=85&amp;ts=6ae1ee98&amp;sg=38cb01fe" loading="lazy" alt=""><strong>Billy Goat profesionálny vertikutátor</strong><span>Detail →</span></a>
-<a href="/zakladac-travnika---spatna-freza/"><img src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/shop/big/425_514-image-1787835892380.jpg?ff=1&amp;x=1024&amp;y=1024&amp;q=85&amp;ts=6ae1f3ab&amp;sg=38cb01fe" loading="lazy" alt=""><strong>Zakladač trávnika – spätná fréza</strong><span>Detail →</span></a>
-</div></section>
 ```
 
 ## Banner 60 – nahradiť celý stredový banner kategórií
