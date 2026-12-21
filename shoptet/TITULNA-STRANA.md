@@ -142,27 +142,24 @@ Pred zmenami si ulož pôvodný obsah. V HEAD a BODY vymeň iba hash v existujú
 </section>
 ```
 
-## Banner 60 – nahradiť celý stredový banner kategórií
+## Banner 60 – kategórie
 
 ```html
-<section class="mainkat-tools-section"><p>E-shop AR GARDEN</p><h2>Nájdite náradie podľa práce</h2><a href="/eshop/">Navštíviť e-shop →</a><div class="mainkat-tools-grid">
-<a class="mainkat-tool-card" href="/zahradne-rucne-naradie/"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/Kategorie/icon-rucne-naradie.png" alt=""><strong>Ručné náradie</strong></a>
-<a class="mainkat-tool-card" href="/pily/"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/Kategorie/icon-noznice-a-pily.png" alt=""><strong>Nožnice a píly</strong></a>
-<a class="mainkat-tool-card" href="/akumulatorovy-program/"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/Kategorie/icon-elektricke-naradie.png" alt=""><strong>Elektrické náradie</strong></a>
-<a class="mainkat-tool-card" href="/zavlahove-systemy/"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/Kategorie/icon-zavlazovanie.png" alt=""><strong>Zavlažovanie</strong></a>
-<a class="mainkat-tool-card" href="/zahradne-rucne-naradie/"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/Kategorie/icon-sekery-a-kladiva.png" alt=""><strong>Sekery a kladivá</strong></a>
-<a class="mainkat-tool-card" href="/eshop/"><img loading="lazy" src="https://cdn.myshoptet.com/usr/808334.myshoptet.com/user/documents/upload/Kategorie/icon-ochranne-pomocky.png" alt=""><strong>Ochranné pomôcky</strong></a>
-</div></section>
-<section class="ag-extra">
-  <p>Postup spolupráce</p>
-  <h2>Jednoduchá cesta k vašej vysnívanej záhrade</h2>
-  <div class="ag-steps">
-    <article><h3>Konzultácia</h3>Preberieme vaše predstavy a možnosti.</article>
-    <article><h3>Návrh riešenia</h3>Pripravíme plán na mieru.</article>
-    <article><h3>Realizácia</h3>Postaráme sa o profesionálne vykonanie.</article>
-    <article><h3>Starostlivosť</h3>Pomôžeme záhrade zostať krásnou aj v budúcnosti.</article>
+<section id="mainkat-tools-section" class="mainkat-tools-section" aria-labelledby="ag-tools-title">
+  <div class="ag-tools-head">
+    <div>
+      <small>E-shop AR GARDEN</small>
+      <h2 id="ag-tools-title">Nájdite náradie podľa práce</h2>
+    </div>
+    <a href="/eshop/">Navštíviť e-shop</a>
   </div>
-  <h2>Poďme vytvoriť vašu záhradu.</h2>
-  <a href="/kontakty/">Kontaktujte nás →</a>
+  <div class="mainkat-tools-grid">
+    <a href="/zahradne-rucne-naradie/">Ručné náradie</a>
+    <a href="/pily/">Nožnice a píly</a>
+    <a href="/akumulatorovy-program/">Elektrické náradie</a>
+    <a href="/zavlahove-systemy/">Zavlažovanie</a>
+    <a href="/zahradne-rucne-naradie/">Sekery a kladivá</a>
+    <a href="/eshop/">Ochranné pomôcky</a>
+  </div>
 </section>
 ```
