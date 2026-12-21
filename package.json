@@ -1,0 +1,1 @@
+{"name":"argarden-classic","private":true,"scripts":{"build":"python3 build.py"},"devDependencies":{"esbuild":"0.28.2"}}
