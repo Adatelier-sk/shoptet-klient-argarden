@@ -13,15 +13,20 @@
 
 (() => {
   const home = document.querySelector('.in-index');
-  const menu = home?.querySelector('#navigation .menu-level-1');
+  const profile = document.querySelector('#ag-profile');
+  if (!home && !profile) return;
+  const menu = document.querySelector('#navigation .menu-level-1');
   if (!menu || menu.querySelector('.ag-jump')) return;
   const services = menu.querySelector(':scope > .menu-item-785');
   const shop = menu.querySelector(':scope > .menu-item-705');
   if (services) menu.prepend(services);
   if (shop) menu.append(shop);
   const first = menu.firstElementChild;
-  for (const [label, href] of [['Domov', '/'], ['O nás', '#ag-about'], ['Realizácie', '#ag-projects']]) {
-    if (href !== '/' && !home.querySelector(href)) continue;
+  const about = profile || home.querySelector('#ag-about a[href="/o-nas/"]') ? '/o-nas/' : '#ag-about';
+  const projects = profile ? '/#ag-projects' : '#ag-projects';
+  for (const [label, href] of [['Domov', '/'], ['O nás', about], ['Realizácie', projects]]) {
+    if (href.startsWith('#') && !home?.querySelector(href)) continue;
+    if (label === 'O nás' && menu.querySelector('a[href="/o-nas/"],a[href="/o-nas"]')) continue;
     if (menu.querySelector('a[href="' + href + '"]')) continue;
     const li = document.createElement('li');
     li.className = 'ag-jump';
@@ -30,9 +35,9 @@
     link.setAttribute('role', 'menuitem');
     link.href = href;
     link.textContent = label;
-    if (href === '/') link.setAttribute('aria-current', 'page');
+    if (href === (profile ? '/o-nas/' : '/')) link.setAttribute('aria-current', 'page');
     li.append(link);
-    menu.insertBefore(li, href === '#ag-projects' && services ? services.nextElementSibling : first);
+    menu.insertBefore(li, href === projects && services ? services.nextElementSibling : first);
   }
 })();
 

@@ -15,3 +15,7 @@ Všetky HTML súbory nižšie sú v shoptet/. V editore zdrojového HTML vždy n
 5. Posledná konkurenčná výhoda má znieť „Vyskúšajte pred kúpou“ a „Najprv si požičiate, potom sa rozhodnete o kúpe.“
 
 Súbory za-sluzby a za-kategorie sú staršie čiastkové bloky. Nevkladaj ich druhýkrát. Štyri fotky služieb sú zatiaľ na ar-garden.ai.studio. Pred produkciou ich presuň na Shoptet a aktualizuj odkazy. Pre kategórie bez vlastnej adresy sú dočasne použité najbližšie sekcie. Over odkazy, mobilné menu, carousel, vyhľadávanie, košík, cookies a konzolu na e-shope.
+
+## O nás
+
+Vytvor stránku O nás s adresou /o-nas/ a vlož shoptet/o-nas.html do zdrojového HTML. Pred zmenou odkazu na titulnej strane over funkčnosť novej adresy. V uvítacom texte zmeň tlačidlo podľa shoptet/uvitaci-text.html. Navigácia rozpozná nový odkaz a rešpektuje aj existujúcu položku Shoptetu.

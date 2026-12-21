@@ -73,7 +73,7 @@ Pred zmenami si ulož pôvodný obsah. V HEAD a BODY vymeň iba hash v existujú
       <li>Spoľahlivý partner od návrhu po údržbu.</li>
       <li>Osobný prístup a férová komunikácia.</li>
     </ul>
-    <a href="/nase-sluzby/">Naše služby →</a>
+    <a href="/o-nas/">Viac o nás →</a>
   </div>
   <img src="/user/documents/upload/img-title-argarden.png" alt="Záhrada pri rodinnom dome – AR Garden, 10+ rokov skúseností" width="1536" height="1024" loading="lazy">
 </section>
