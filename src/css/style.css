@@ -42,7 +42,7 @@
   --ag-gap: clamp(16px,3vw,48px);
   --ag-heading: clamp(30px,3vw,48px);
 }
-.in-index :is(.ag-hero,.benefitBanner,.ag-about,.adtl-sluzby,.mainkat-tools-section,.ag-extra) {
+.in-index :is(.ag-hero,.adtl-sluzby,.mainkat-tools-section,.ag-extra) {
   font-family: "DM Sans",system-ui,sans-serif;
   color: var(--ag-green);
   text-align: left;
@@ -51,28 +51,27 @@
   width: 100%; max-width: none; padding: 0; margin: 0; height: auto;
 }
 .in-index .before-carousel:has(.ag-hero) .banners-row {margin:0}
-.in-index .ag-extra a,.in-index .ag-about-btn {
+.in-index .ag-extra a {
   display:inline-flex; align-items:center; min-height:48px; padding:12px 22px; background:var(--ag-green); color:white; border-radius:6px; text-decoration:none;
 }
-.in-index :is(.ag-extra,.ag-about) a:is(:hover,:focus-visible) {background:#dce9d8;color:#132f22}
-.in-index .benefitBanner.position--benefitHomepage,.in-index .adtl-sluzby-track,.in-index .ag-steps {
+.in-index .ag-extra a:is(:hover,:focus-visible) {background:#dce9d8;color:#132f22}
+.in-index .adtl-sluzby-track,.in-index .ag-steps {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px;
   counter-reset: garden; padding:36px 0; margin:0; width:100%;
 }
-.in-index .benefitBanner .benefitBanner__item,.in-index .adtl-sluzby .adtl-sluzby-row,.in-index .ag-steps article {
+.in-index .adtl-sluzby .adtl-sluzby-row,.in-index .ag-steps article {
   display:block; width:100%; max-width:none; padding:0; margin:0; counter-increment:garden;
 }
-.in-index .benefitBanner__item::before,.in-index .adtl-sluzby-text::before,.in-index .ag-steps article::before {
+.in-index .adtl-sluzby-text::before,.in-index .ag-steps article::before {
   content:counter(garden,decimal-leading-zero); display:block; font:14px monospace; margin-bottom:12px; color:#577362;
 }
-.in-index .benefitBanner__item .benefitBanner__picture {display:none}
-.in-index .benefitBanner__item .benefitBanner__content {padding:0;text-align:left}
-.in-index :is(.ag-about,.adtl-sluzby,.mainkat-tools-section,.ag-extra) {padding:clamp(32px,5vw,84px) 0}
-.in-index :is(.ag-about,.adtl-sluzby,.mainkat-tools-section,.ag-extra) h2 {
+
+.in-index :is(.adtl-sluzby,.mainkat-tools-section,.ag-extra) {padding:clamp(32px,5vw,84px) 0}
+.in-index :is(.adtl-sluzby,.mainkat-tools-section,.ag-extra) h2 {
   font-size:var(--ag-heading); line-height:1.1; color:inherit; text-align:left; margin:10px 0 24px; text-transform:none;
 }
-.in-index .ag-about {display:grid;grid-template-columns:1fr 1fr;gap:var(--ag-gap);align-items:center}
-.in-index .ag-about img,.in-index .adtl-sluzby-media img {width:100%;height:auto;object-fit:cover;border-radius:12px}
+
+.in-index .adtl-sluzby-media img {width:100%;height:auto;object-fit:cover;border-radius:12px}
 .in-index .adtl-sluzby-media img {aspect-ratio:4/3}
 .in-index .adtl-sluzby-text {padding:18px 0}
 .in-index .adtl-sluzby-text h3,.in-index .ag-steps h3 {font-size:21px;color:inherit;text-align:left;margin:0 0 12px}
@@ -81,32 +80,25 @@
 .in-index .mainkat-tool-card {display:grid;justify-items:center;align-content:center;gap:14px;background:var(--ag-light);padding:24px 8px;color:inherit;border-radius:10px;text-align:center}
 .in-index .ag-extra {border-top:1px solid #dfe7df}
 @media(max-width:991px){
-  .in-index .benefitBanner.position--benefitHomepage,.in-index .adtl-sluzby-track,.in-index .ag-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .in-index .adtl-sluzby-track,.in-index .ag-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
   .in-index .mainkat-tools-grid {grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:768px){
-  .in-index .ag-about,.in-index .adtl-sluzby-track {grid-template-columns:1fr}
+  .in-index .adtl-sluzby-track {grid-template-columns:1fr}
   .in-index .mainkat-tools-grid {grid-template-columns:repeat(2,1fr)}
-  .in-index .benefitBanner.position--benefitHomepage,.in-index .ag-steps {gap:20px 12px;overflow-wrap:anywhere}
+  .in-index .ag-steps {gap:20px 12px;overflow-wrap:anywhere}
 }
 
 .in-index .before-carousel:has(.ag-hero) {padding:0;margin:0}
 .in-index :is(.ag-hero,.ag-about,.ag-extra,.adtl-sluzby,.mainkat-tools-section) a:focus-visible {outline:3px solid #c09b47;outline-offset:3px}
-.in-index .benefitBanner.position--benefitHomepage {border-bottom:1px solid #dae2dc}
-.in-index .benefitBanner .benefitBanner__item {border:0}
-.in-index .benefitBanner .benefitBanner__title {display:block;color:var(--ag-green);font:600 18px/1.3 "DM Sans",sans-serif;margin-bottom:8px}
-.in-index .benefitBanner .benefitBanner__data {font-size:15px;color:#516159}
-.in-index .welcome-wrapper .welcome-wrapper:has(#ag-about),.in-index .welcome-wrapper .welcome:has(#ag-about) {max-width:none;width:100%;margin:0;padding:0}
+
 .in-index :is(#ag-about,#ag-projects) {scroll-margin-top:100px}
-.in-index #ag-about .ag-about-img img {aspect-ratio:1.13}
-.in-index #ag-about .ag-about-content {max-width:580px}
-.in-index :is(.ag-about,.ag-extra,.adtl-sluzby,.mainkat-tools-section) :is(h2,h3) {font-family:"DM Sans",system-ui,sans-serif;font-weight:550;letter-spacing:-.035em;text-transform:none;color:var(--ag-green)}
-.in-index :is(.ag-about,.ag-extra,.adtl-sluzby,.mainkat-tools-section) p {font:400 17px/1.6 "DM Sans",system-ui,sans-serif;color:#46584d;max-width:68ch;margin:0 0 20px}
-.in-index :is(.ag-extra,.adtl-sluzby,.mainkat-tools-section,.ag-about-content)>p:first-child {font-size:14px;font-weight:600;color:#436650;display:flex;align-items:center;gap:10px}
-.in-index :is(.ag-extra,.adtl-sluzby,.mainkat-tools-section,.ag-about-content)>p:first-child::before {content:"";width:9px;height:9px;background:currentColor}
-.in-index .ag-about-feature {display:flex;gap:14px;align-items:center;margin:14px 0}
-.in-index .ag-about-feature img {width:26px;height:26px;object-fit:contain}
-.in-index #ag-about .ag-about-btn {gap:16px;margin-top:12px}
+
+.in-index :is(.ag-extra,.adtl-sluzby,.mainkat-tools-section) :is(h2,h3) {font-family:"DM Sans",system-ui,sans-serif;font-weight:550;letter-spacing:-.035em;text-transform:none;color:var(--ag-green)}
+.in-index :is(.ag-extra,.adtl-sluzby,.mainkat-tools-section) p {font:400 17px/1.6 "DM Sans",system-ui,sans-serif;color:#46584d;max-width:68ch;margin:0 0 20px}
+.in-index :is(.ag-extra,.adtl-sluzby,.mainkat-tools-section)>p:first-child {font-size:14px;font-weight:600;color:#436650;display:flex;align-items:center;gap:10px}
+.in-index :is(.ag-extra,.adtl-sluzby,.mainkat-tools-section)>p:first-child::before {content:"";width:9px;height:9px;background:currentColor}
+
 .in-index .adtl-sluzby .adtl-sluzby-row {color:inherit;text-decoration:none}
 .in-index .adtl-sluzby-media {overflow:hidden;border-radius:12px;background:var(--ag-light)}
 .in-index .adtl-sluzby-media img {display:block;transition:transform .35s}
@@ -148,14 +140,13 @@
   .in-index .ag-machines {grid-template-columns:1fr}
   .in-index .ag-machines img {max-height:210px}
   .in-index .ag-steps {grid-template-columns:1fr}
-  .in-index .benefitBanner .benefitBanner__title {font-size:16px}
-  .in-index .benefitBanner .benefitBanner__data {font-size:14px}
+
   .in-index .ag-extra h2 {font-size:27px}
 }
 @media(prefers-reduced-motion:reduce){
   .in-index .adtl-sluzby-media img {transition:none}
 }
-.in-index .welcome > div:has(#ag-about),.in-index .welcome #ag-about,.in-index .welcome #ag-about .ag-about {max-width:none;width:100%;margin-inline:0}
+
 .in-index #header #navigation .menu-level-1>li {border:0}
 .in-index #header #navigation .menu-level-1>li::before {border:0}
 .in-index .adtl-sluzby .adtl-sluzby-media img {width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -177,9 +168,7 @@
   .in-index .adtl-sluzby-text h3 {font-size:19px;overflow-wrap:anywhere}
   .in-index .adtl-sluzby-text {padding:14px 0}
 }
-@media(max-width:767px){
-  .in-index .welcome-wrapper .content-wrapper-in:has(#ag-about) {padding-inline:0}
-}
+
 .in-index #carousel:has(.ag-hero) {
   --ag-height:700px;
   --ag-inset:max(32px,calc((100% - 1360px)/2 + 32px));
@@ -241,3 +230,72 @@
 }
 .in-index .ag-play::before {content:"";width:10px;height:13px;border-inline:3px solid currentColor}
 .in-index .ag-play.ag-paused::before {width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
+.in-index .benefitBanner.position--benefitHomepage,.in-index #ag-about {
+  --ag-rule:#e2e4df;
+  display:grid;
+  width:100%;
+  max-width:1360px;
+  margin:0 auto;
+  padding-inline:32px;
+  text-align:left;
+  color:#1b1e1b;
+  font:400 16px/1.625 "DM Sans",sans-serif;
+}
+.in-index .overall-wrapper>.content-wrapper.container:has(.position--benefitHomepage):not(:has(.products)),
+.in-index .homepage-box.welcome-wrapper:has(#ag-about),
+.in-index .homepage-box.welcome-wrapper:has(#ag-about) :is(.content-wrapper-in,.container,.welcome-wrapper,.welcome,.welcome>div) {
+  width:100%;max-width:none;padding:0;margin:0;
+}
+.in-index .benefitBanner.position--benefitHomepage {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:40px;
+  counter-reset:advantage;
+  padding-block:64px;
+}
+.in-index .position--benefitHomepage .benefitBanner__item {
+  counter-increment:advantage;
+  border-top:1px solid #1a3a2a40;
+  display:block;width:100%;margin:0;padding:16px 0 0;
+}
+.in-index .position--benefitHomepage .benefitBanner__item::before {
+  content:counter(advantage,decimal-leading-zero);
+  display:block;color:#5a6058;font:400 12px/16px "JetBrains Mono",monospace;
+}
+.in-index .position--benefitHomepage .benefitBanner__picture {display:none}
+.in-index .position--benefitHomepage .benefitBanner__content {padding:0;text-align:left;word-break:normal}
+.in-index .position--benefitHomepage .benefitBanner__title {
+  display:block;color:#1b1e1b;font:600 18px/28px "Plus Jakarta Sans",sans-serif;margin:8px 0;text-wrap:balance;
+}
+.in-index .position--benefitHomepage .benefitBanner__data {font:400 14px/1.625 "DM Sans",sans-serif;color:#5a6058}
+.in-index .homepage-box.welcome-wrapper:has(#ag-about) {background:#f7f7f4;border-block:1px solid #e2e4df}
+.in-index #ag-about {
+  grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+  gap:64px;padding-block:112px;
+}
+.in-index #ag-about .ag-story {margin:0;width:100%}
+.in-index #ag-about p {max-width:576px;margin:0;font:400 18px/1.625 "DM Sans",sans-serif;color:#1b1e1be6}
+.in-index #ag-about p:first-child {margin-bottom:12px;color:#1a3a2a;font:500 12px/16px "DM Sans",sans-serif;letter-spacing:.05em}
+.in-index #ag-about h2 {
+  margin:0 0 24px;color:inherit;font:600 36px/1.25 "Plus Jakarta Sans",sans-serif;
+  text-align:left;text-wrap:balance;letter-spacing:-.025em;text-transform:none;
+}
+.in-index #ag-about ul {list-style:none;padding:0;margin:32px 0;border-top:1px solid var(--ag-rule)}
+.in-index #ag-about li {display:flex;align-items:center;gap:14px;padding:14px 0;margin:0;border-bottom:1px solid var(--ag-rule)}
+.in-index #ag-about li::before {
+  content:"";position:static;flex:none;width:12px;height:7px;margin:0 2px 4px;
+  background:none;border:solid #1a3a2a;border-width:0 0 2px 2px;transform:rotate(-45deg);
+}
+.in-index #ag-about a {display:inline-flex;background:#1a3a2a;color:white;padding:14px 24px;text-decoration:none;font:500 14px/20px "DM Sans",sans-serif}
+.in-index #ag-about a:is(:hover,:focus-visible) {background:#12291e}
+.in-index #ag-about>img {display:block;width:100%;height:100%;min-height:480px;object-fit:contain;background:white;border:1px solid var(--ag-rule)}
+@media(max-width:1023px){
+  .in-index .benefitBanner.position--benefitHomepage {grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+  .in-index #ag-about {grid-template-columns:1fr;gap:48px;padding-block:80px}
+  .in-index #ag-about>img {min-height:0;height:auto}
+}
+@media(max-width:639px){
+  .in-index .benefitBanner.position--benefitHomepage {grid-template-columns:1fr;padding:56px 20px}
+  .in-index #ag-about {padding-inline:20px;font-size:14px}
+  .in-index #ag-about h2 {font-size:30px}
+  .in-index #ag-about p:not(:first-child) {font-size:16px}
+}
