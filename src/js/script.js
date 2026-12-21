@@ -31,3 +31,65 @@
     menu.insertBefore(li, first);
   }
 })();
+
+(() => {
+  function setup() {
+    const slider = document.querySelector('.in-index #carousel');
+    const $ = window.jQuery;
+    if (!slider || slider.classList.contains('ag-ready') || !$?.fn?.carousel) return;
+    const items = [...slider.querySelectorAll('.carousel-inner > .item')];
+    if (items.length < 2 || !items.every(item => item.querySelector('.ag-hero'))) return;
+    const native = $(slider);
+    native.carousel('pause');
+    const controls = document.createElement('div');
+    controls.className = 'ag-controls';
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer;
+    function button(label, icon, action, className = '') {
+      const element = document.createElement('button');
+      element.type = 'button';
+      element.className = className;
+      element.setAttribute('aria-label', label);
+      element.textContent = icon;
+      element.addEventListener('click', action);
+      controls.append(element);
+      return element;
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && !document.hidden) {
+        timer = setTimeout(() => native.carousel('next'), 6500);
+      }
+    }
+    function update() {
+      play.setAttribute('aria-label', paused ? 'Spustiť automatické prepínanie' : 'Pozastaviť automatické prepínanie');
+      play.classList.toggle('ag-paused', paused);
+      items.forEach((item, index) => {
+        bars[index].setAttribute('aria-pressed', String(item.classList.contains('active')));
+      });
+      schedule();
+    }
+    function move(target) {
+      paused = true;
+      update();
+      if (typeof target === 'number' && items[target].classList.contains('active')) return;
+      native.carousel(target);
+    }
+    const bars = items.map((item, index) => button('Zobraziť snímku ' + (index + 1) + ': ' + item.querySelector('h2')?.textContent || '', '', () => move(index), 'ag-bar'));
+    const play = button('', '', () => { paused = !paused; update(); }, 'ag-play');
+    button('Predchádzajúca snímka', '←', () => move('prev'));
+    button('Nasledujúca snímka', '→', () => move('next'));
+    slider.append(controls);
+    slider.classList.add('ag-ready');
+    native.on('slid.bs.carousel', update);
+    slider.addEventListener('mouseenter', () => clearTimeout(timer));
+    slider.addEventListener('mouseleave', schedule);
+    slider.addEventListener('focusin', event => {
+      if (!controls.contains(event.target)) { paused = true; update(); }
+    });
+    document.addEventListener('visibilitychange', schedule);
+    update();
+  }
+  if (document.readyState === 'complete') setup();
+  else window.addEventListener('load', setup, { once: true });
+})();

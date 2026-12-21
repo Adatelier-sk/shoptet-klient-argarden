@@ -1,3 +1,23 @@
+/* plus-jakarta-sans-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@5.3.1/files/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* plus-jakarta-sans-latin-wght-normal */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@5.3.1/files/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {font-family:"JetBrains Mono";font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.1/files/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
 /* dm-sans-latin-ext-wght-normal */
 @font-face {
   font-family: 'DM Sans';
@@ -31,27 +51,10 @@
   width: 100%; max-width: none; padding: 0; margin: 0; height: auto;
 }
 .in-index .before-carousel:has(.ag-hero) .banners-row {margin:0}
-.in-index .carousel .item .ag-hero {
-  position: relative; isolation: isolate; display: flex; align-items: center;
-  min-height: clamp(520px,50vw,760px); padding: 68px var(--ag-gap); color: white; background: var(--ag-green);
-}
-.in-index .carousel .ag-hero img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
-}
-.in-index .ag-hero::before {
-  content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#091810a6,#09181026); z-index: -1;
-}
-.in-index .ag-hero h2 {
-  margin: 16px 0; color: inherit; font: 500 clamp(40px,4.7vw,76px)/1.02 "DM Sans",system-ui,sans-serif;
-  max-width: 15ch; text-transform: none; letter-spacing: -.04em; text-align:left;
-}
-.in-index .ag-hero p {color:inherit; font-size:18px; max-width:48ch; margin:0 0 24px}
-.in-index .ag-hero small {font:14px monospace}
-.in-index .ag-hero a,.in-index .ag-extra a,.in-index .ag-about-btn {
+.in-index .ag-extra a,.in-index .ag-about-btn {
   display:inline-flex; align-items:center; min-height:48px; padding:12px 22px; background:var(--ag-green); color:white; border-radius:6px; text-decoration:none;
 }
-.in-index .ag-hero a {background:white;color:var(--ag-green)}
-.in-index :is(.ag-hero,.ag-extra,.ag-about) a:is(:hover,:focus-visible) {background:#dce9d8;color:#132f22}
+.in-index :is(.ag-extra,.ag-about) a:is(:hover,:focus-visible) {background:#dce9d8;color:#132f22}
 .in-index .benefitBanner.position--benefitHomepage,.in-index .adtl-sluzby-track,.in-index .ag-steps {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px;
   counter-reset: garden; padding:36px 0; margin:0; width:100%;
@@ -82,17 +85,12 @@
   .in-index .mainkat-tools-grid {grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:768px){
-  .in-index .carousel .item .ag-hero {min-height:460px;align-items:flex-end}
-  .in-index .ag-hero::before {background:linear-gradient(0deg,#07160de0,#07160d33)}
-  .in-index .ag-hero h2 {font-size:clamp(33px,8vw,48px)}
   .in-index .ag-about,.in-index .adtl-sluzby-track {grid-template-columns:1fr}
   .in-index .mainkat-tools-grid {grid-template-columns:repeat(2,1fr)}
   .in-index .benefitBanner.position--benefitHomepage,.in-index .ag-steps {gap:20px 12px;overflow-wrap:anywhere}
 }
 
 .in-index .before-carousel:has(.ag-hero) {padding:0;margin:0}
-.in-index #carousel .ag-hero > div {width:min(100%,1360px);margin:auto}
-.in-index #carousel .ag-hero h2 {max-width:15ch;font-weight:550}
 .in-index :is(.ag-hero,.ag-about,.ag-extra,.adtl-sluzby,.mainkat-tools-section) a:focus-visible {outline:3px solid #c09b47;outline-offset:3px}
 .in-index .benefitBanner.position--benefitHomepage {border-bottom:1px solid #dae2dc}
 .in-index .benefitBanner .benefitBanner__item {border:0}
@@ -181,5 +179,64 @@
 }
 @media(max-width:767px){
   .in-index .welcome-wrapper .content-wrapper-in:has(#ag-about) {padding-inline:0}
-  .in-index .ag-hero p {font-size:16px}
 }
+.in-index #carousel:has(.ag-hero) {
+  --ag-height:700px;
+  --ag-inset:max(32px,calc((100% - 1360px)/2 + 32px));
+  --ag-bottom:80px;
+  position:relative;
+  background:#14231b;
+}
+.in-index #carousel:has(.ag-hero) .carousel-inner {height:var(--ag-height)!important}
+.in-index #carousel .item .ag-hero {
+  isolation:isolate;position:relative;display:flex;align-items:flex-end;
+  height:var(--ag-height);padding:0 var(--ag-inset) calc(var(--ag-bottom) + 101px);
+  color:white;text-align:left;background:#14231b;
+}
+.in-index #carousel .ag-hero>div {width:min(100%,672px)}
+.in-index #carousel .ag-hero img,.in-index #carousel .ag-hero::before {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;
+}
+.in-index #carousel .ag-hero::before {content:"";z-index:-1;background:linear-gradient(to top,#000c,rgba(0,0,0,.45),#0003)}
+.in-index #carousel .ag-hero small {display:block;margin-bottom:12px;font:400 14px/20px "JetBrains Mono",monospace;letter-spacing:.05em;color:#fffc}
+.in-index #carousel .ag-hero h2 {margin:0;color:white;font:600 56px/1.08 "Plus Jakarta Sans",sans-serif;text-wrap:balance;text-transform:none;letter-spacing:-.025em;text-align:left}
+.in-index #carousel .ag-hero p {color:#ffffffe6;font:400 18px/1.625 "DM Sans",sans-serif;max-width:576px;margin:16px 0 28px}
+.in-index #carousel .ag-hero a {display:inline-flex;align-items:center;background:white;color:#14231b;padding:14px 24px;font:500 16px/24px "DM Sans",sans-serif;white-space:pre-wrap;text-decoration:none}
+.in-index #carousel .ag-hero a:hover {background:#f2f4f0}
+.in-index #carousel.ag-ready :is(.carousel-indicators,.carousel-control) {display:none}
+.in-index #carousel.ag-ready .carousel-inner>.item {left:0;transform:none;transition:opacity .6s ease;opacity:0}
+.in-index #carousel.ag-ready .carousel-inner>.item:is(.active,.next.left,.prev.right) {opacity:1}
+.in-index #carousel.ag-ready .carousel-inner>.active:is(.left,.right) {opacity:0}
+.in-index .ag-controls {
+  position:absolute;z-index:5;bottom:var(--ag-bottom);left:var(--ag-inset);right:var(--ag-inset);
+  border-top:1px solid #ffffff40;padding-top:20px;display:flex;align-items:center;gap:8px;
+}
+.in-index .ag-controls button {display:grid;place-items:center;cursor:pointer;background:#0005;border:1px solid #ffffff59;color:white;width:40px;height:40px;padding:0;border-radius:0;font:20px/1 system-ui}
+.in-index .ag-controls button:hover {background:#0009}
+.in-index .ag-controls button:focus-visible {outline:2px solid white;outline-offset:2px}
+.in-index .ag-controls .ag-bar {width:24px;border:0;background:transparent;transition:width .25s}
+.in-index .ag-controls .ag-bar::after {content:"";width:100%;height:6px;background:#fff6}
+.in-index .ag-controls .ag-bar:hover::after {background:#fffc}
+.in-index .ag-controls .ag-bar[aria-pressed=true] {width:48px}
+.in-index .ag-controls .ag-bar[aria-pressed=true]::after {background:white}
+.in-index .ag-controls .ag-play {margin-left:auto;font-size:15px}
+@media(max-width:1023px){
+  .in-index #carousel:has(.ag-hero) {--ag-height:620px;--ag-bottom:64px}
+  .in-index #carousel .ag-hero h2 {font-size:48px}
+}
+@media(max-width:639px){
+  .in-index #carousel:has(.ag-hero) {--ag-height:540px;--ag-inset:20px;--ag-bottom:56px}
+  .in-index #carousel .ag-hero small {font-size:12px;line-height:16px}
+  .in-index #carousel .ag-hero h2 {font-size:30px}
+  .in-index #carousel .ag-hero p {font-size:16px}
+  .in-index #carousel .ag-hero a {font-size:14px;line-height:20px}
+}
+@media(max-width:359px){
+  .in-index .ag-controls .ag-bar {width:16px}
+  .in-index .ag-controls .ag-bar[aria-pressed=true] {width:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .in-index #carousel.ag-ready .carousel-inner>.item,.in-index .ag-controls .ag-bar {transition:none}
+}
+.in-index .ag-play::before {content:"";width:10px;height:13px;border-inline:3px solid currentColor}
+.in-index .ag-play.ag-paused::before {width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
