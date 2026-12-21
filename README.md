@@ -18,4 +18,4 @@ Súbory za-sluzby a za-kategorie sú staršie čiastkové bloky. Nevkladaj ich d
 
 ## O nás
 
-Vytvor stránku O nás s adresou /o-nas/ a vlož shoptet/o-nas.html do zdrojového HTML. Pred zmenou odkazu na titulnej strane over funkčnosť novej adresy. V uvítacom texte zmeň tlačidlo podľa shoptet/uvitaci-text.html. Navigácia rozpozná nový odkaz a rešpektuje aj existujúcu položku Shoptetu.
+Vytvor stránku O nás s adresou /o-nas/ a vlož shoptet/o-nas.html do zdrojového HTML. Pred zmenou odkazu na titulnej strane over funkčnosť novej adresy. V uvítacom texte zmeň tlačidlo podľa shoptet/uvitaci-text.html. Navigácia odkazuje priamo na /o-nas/ nezávisle od tlačidla v uvítacom texte a rešpektuje aj existujúcu položku Shoptetu.

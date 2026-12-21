@@ -22,7 +22,7 @@
   if (services) menu.prepend(services);
   if (shop) menu.append(shop);
   const first = menu.firstElementChild;
-  const about = profile || home.querySelector('#ag-about a[href="/o-nas/"]') ? '/o-nas/' : '#ag-about';
+  const about = '/o-nas/';
   const projects = profile ? '/#ag-projects' : '#ag-projects';
   for (const [label, href] of [['Domov', '/'], ['O nás', about], ['Realizácie', projects]]) {
     if (href.startsWith('#') && !home?.querySelector(href)) continue;
