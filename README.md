@@ -35,3 +35,7 @@ V shoptet/sluzby/ je deväť samostatných HTML súborov. Do existujúcej strán
 ## Footer
 
 Nahraď samostatné textové bannery v pätičke obsahom zo shoptet/footer/: banner-66.html (značka), banner-69.html (navigácia), banner-72.html (internetový obchod a pôvodné zákaznícke odkazy), banner-75.html (kontakt). Po vložení všetkých štyroch blokov JavaScript presunie zoznam zákazníckych odkazov do spodného riadka spolu s pôvodným ovládaním cookies. Zachováva sa copyright a podpis Shoptetu. Stránka /doprava-a-platba/ v čase kontroly vracia 404; pôvodný odkaz je zachovaný, článok treba obnoviť. E-shop odkazuje na /eshop/.
+
+## Požičovňa náradia
+
+Na /pozicovna-naradia/ nahraď celý horný popis kategórie obsahom shoptet/pozicovna-naradia.html (bez starého CSS, JS a carouselu služieb). Natívny H1, filter, radenie, ceny, dostupnosť, produktové odkazy, košík a stránkovanie zostávajú v Shoptete. Nový dizajn sa aktivuje len s #ag-rental-intro v tejto kategórii. Duplicitná sekcia Najpredávanejšie je v tejto kategórii skrytá. Zámerne sa nepridáva jednotka /deň ani nový rezervačný formulár bez potvrdenia cenových a rezervačných pravidiel. Over dostupnosť, filtrovanie, stránkovanie a produkty na živom e-shope.
