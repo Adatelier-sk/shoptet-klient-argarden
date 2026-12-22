@@ -811,3 +811,6 @@ body.ag-header-commerce #ag-site-header .cart-price {display:inline-block!import
 .ag-rental-detail .add-to-cart .btn {background:white;color:var(--ag-detail-green)}
 .ag-rental-detail .add-to-cart .btn:not(:disabled):hover {background:var(--ag-detail-light);color:var(--ag-detail-green)}
 .ag-detail-ready .shp-tabs-holder {margin-inline:0;padding-inline:0}
+.btn.btn-cart, .btn.btn-conversion, a.btn.btn-cart, a.btn.btn-conversion{background-color: #1a3a2a;border-color: #1a3a2a;}
+.btn.btn-cart:hover, .btn.btn-conversion:hover, a.btn.btn-cart:hover, a.btn.btn-conversion:hover {background-color: #12291E;border-color: #12291E;}
+
