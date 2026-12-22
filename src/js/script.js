@@ -183,3 +183,114 @@
   bottom.append(legal);
   footer.classList.add('ag-footer-ready');
 })();
+
+(() => {
+  const detail = document.querySelector('.type-product .p-detail');
+  const top = detail?.querySelector('.product-top');
+  const info = top?.querySelector('.p-info-wrapper');
+  const gallery = top?.querySelector('.p-image-wrapper');
+  const title = detail?.querySelector('.p-detail-inner-header');
+  if (!info || !gallery || !title || detail.classList.contains('ag-detail-ready')) return;
+  const rental = document.body.classList.contains('in-pozicovna-naradia') || !!detail.querySelector('.flag-prenajom');
+  const short = info.querySelector('.p-short-description');
+  const flags = top.querySelector('.p-detail-info');
+  const flagsRow = flags?.parentElement;
+  info.prepend(title);
+  if (short) title.after(short);
+  if (flags && flagsRow?.parentElement === top && flagsRow.children.length === 1) {
+    info.prepend(flags);
+    flagsRow.classList.add('ag-detail-empty');
+  }
+  if (rental) {
+    const back = document.createElement('a');
+    back.className = 'ag-detail-back';
+    back.href = '/pozicovna-naradia/';
+    back.textContent = '← Späť do požičovne';
+    detail.querySelector('.p-detail-inner')?.prepend(back);
+  }
+  detail.classList.add('ag-detail-ready');
+  if (!rental) return;
+  const question = info.querySelector('a[data-testid="buttonAskQuestion"]');
+  const tabs = detail.querySelector('.p-detail-tabs-wrapper');
+  if (!question || !tabs || tabs.parentElement !== detail) return;
+  const section = document.createElement('section');
+  section.className = 'ag-rental-inquiry';
+  section.id = 'ag-rental-inquiry';
+  section.setAttribute('aria-labelledby', 'ag-rental-inquiry-title');
+  section.innerHTML = '<h2 id="ag-rental-inquiry-title">Mám záujem o prenájom</h2><p>Nezáväzný dopyt. Dostupnosť stroja a konečnú cenu vám potvrdí AR GARDEN.</p><form class="ag-rental-date-form"><div class="ag-rental-fields"><label>Dátum prevzatia<input type="date" name="fromDate" required></label><label>Čas prevzatia<input type="time" name="fromTime" value="08:00" required></label><label>Dátum vrátenia<input type="date" name="toDate" required></label><label>Čas vrátenia<input type="time" name="toTime" value="08:00" required></label></div><div class="ag-rental-estimate" role="status" aria-live="polite"></div><button type="submit" class="ag-rental-submit">Pokračovať na dopyt</button><p class="ag-rental-note">V ďalšom kroku doplníte e-mail, telefón a správu. Výpočet nezahŕňa prípadnú kauciu ani dopravu.</p></form>';
+  tabs.after(section);
+  detail.classList.add('ag-rental-detail');
+  const form = section.querySelector('form');
+  const fields = form.elements;
+  const estimate = section.querySelector('.ag-rental-estimate');
+  const localDate = date => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+  const today = new Date();
+  const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+  const next = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
+  fields.fromDate.min = localDate(today);
+  fields.fromDate.value = localDate(tomorrow);
+  fields.toDate.min = fields.fromDate.value;
+  fields.toDate.value = localDate(next);
+  const currency = new Intl.NumberFormat('sk-SK', {style:'currency',currency:'EUR'});
+  function dailyPrice() {
+    const holders = [...info.querySelectorAll('.price-final-holder')].filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+    if (holders.length !== 1) return null;
+    const match = holders[0].textContent.replace(/\s+/g,' ').trim().match(/^([\d., ]+)\s*€\s*\/\s*deň$/i);
+    if (!match) return null;
+    const value = Number(match[1].replace(/\s/g,'').replace(',','.'));
+    return Number.isFinite(value) && value >= 0 ? value : null;
+  }
+  function calculate() {
+    fields.toDate.min = fields.fromDate.value || localDate(today);
+    const start = new Date(fields.fromDate.value + 'T' + fields.fromTime.value);
+    const end = new Date(fields.toDate.value + 'T' + fields.toTime.value);
+    const ms = end - start;
+    const valid = Number.isFinite(ms) && ms > 0 && start.getTime() >= Date.now();
+    fields.toTime.setCustomValidity(valid ? '' : 'Prevzatie nesmie byť v minulosti a vrátenie musí byť neskôr ako prevzatie.');
+    if (!valid) {estimate.textContent = 'Vyberte platný termín prenájmu.'; return null;}
+    const amount = info.querySelector('input[name="amount"]');
+    const minDays = Math.max(1, Math.ceil(Number(amount?.min) || 1));
+    const days = Math.max(minDays, Math.ceil(ms / 86400000));
+    const rate = dailyPrice();
+    const total = rate === null ? null : days * rate;
+    estimate.textContent = 'Účtované dni: ' + days + ' · Orientačná cena: ' + (total === null ? 'na vyžiadanie' : currency.format(total));
+    return {days, total};
+  }
+  form.addEventListener('input', calculate);
+  form.addEventListener('change', calculate);
+  const price = info.querySelector('.p-final-price-wrapper');
+  if (price) new MutationObserver(calculate).observe(price,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style']});
+  let pendingTimer;
+  let pendingObserver;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const result = calculate();
+    if (!result || !form.reportValidity()) return;
+    const message = 'Dobrý deň, mám záujem o prenájom stroja: ' + (title.querySelector('h1')?.textContent.trim() || '') + '\nPrevzatie: ' + fields.fromDate.value + ' o ' + fields.fromTime.value + '\nVrátenie: ' + fields.toDate.value + ' o ' + fields.toTime.value + '\nÚčtované dni: ' + result.days + (result.total === null ? '' : '\nOrientačná cena: ' + currency.format(result.total)) + '\nProsím o potvrdenie dostupnosti a konečnej ceny.';
+    clearTimeout(pendingTimer);
+    pendingObserver?.disconnect();
+    const productId = detail.querySelector('meta[itemprop="productID"]')?.content;
+    function fillQuestion() {
+      const questionForm = document.querySelector('#formProductQuestion');
+      const input = questionForm?.querySelector('#productQuestionMessage');
+      if (!input || productId && questionForm.querySelector('input[name="productId"]')?.value !== productId) return;
+      if (!input.value.trim()) {
+        input.value = message;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      pendingObserver?.disconnect();
+      clearTimeout(pendingTimer);
+    }
+    const modal = document.querySelector('#colorbox');
+    pendingObserver = new MutationObserver(fillQuestion);
+    pendingObserver.observe(modal || document.body,{childList:true,subtree:true});
+    pendingTimer = setTimeout(() => pendingObserver?.disconnect(), 10000);
+    question.click();
+  });
+  const button = document.createElement('a');
+  button.className = 'ag-detail-inquiry-link';
+  button.href = '#ag-rental-inquiry';
+  button.textContent = 'Mám záujem o prenájom';
+  (info.querySelector('.add-to-cart') || info.querySelector('.p-final-price-wrapper'))?.after(button);
+  calculate();
+})();

@@ -39,3 +39,7 @@ Nahraď samostatné textové bannery v pätičke obsahom zo shoptet/footer/: ban
 ## Požičovňa náradia
 
 Na /pozicovna-naradia/ nahraď celý horný popis kategórie obsahom shoptet/pozicovna-naradia.html (bez starého CSS, JS a carouselu služieb). Natívny H1, filter, radenie, ceny, dostupnosť, produktové odkazy, košík a stránkovanie zostávajú v Shoptete. Nový dizajn sa aktivuje len s #ag-rental-intro v tejto kategórii. Duplicitná sekcia Najpredávanejšie je v tejto kategórii skrytá. Zámerne sa nepridáva jednotka /deň ani nový rezervačný formulár bez potvrdenia cenových a rezervačných pravidiel. Over dostupnosť, filtrovanie, stránkovanie a produkty na živom e-shope.
+
+## Detail produktu a prenájmu
+
+Všetky štandardné produktové detaily Classic používajú natívnu galériu, H1, krátky a dlhý popis, cenu, dostupnosť, varianty, množstvo, košík a diskusiu v dizajne AR Garden. V požičovni sa navyše zobrazuje nezáväzný dopyt s termínom a orientačným výpočtom začatých 24-hodinových cyklov (iba pre jednoznačne zobrazenú cenu v EUR/deň). Minimálna dĺžka vychádza z natívneho minima množstva. Dopyt otvorí existujúci formulár Otázka na predajcu; do prázdnej správy v Colorboxe doplní termín, stroj a odhad. Nevytvára rezerváciu a neposiela formulár automaticky. Kauciu, dopravu a skutočnú dostupnosť musí potvrdiť predajca. Pred produkciou over reálny modal a doručenie dopytu so súhlasom používateľa.
