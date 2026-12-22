@@ -16,7 +16,6 @@
   const header = document.querySelector('#header');
   const nativeHeader = header?.querySelector('.navigation-wrapper');
   if (!nativeHeader || header.querySelector('#ag-site-header')) return;
-  const commercial = !body.matches('.in-index,.type-page') || body.classList.contains('ordering-process');
   const nativeTop = nativeHeader.querySelector('.header-top');
   const nativeSearch = nativeTop?.querySelector('.search form');
   const searchPanel = nativeSearch?.closest('.search');
@@ -77,7 +76,7 @@
   });
   matchMedia('(min-width:1200px)').addEventListener('change', event => { if (event.matches) setOpen(false); });
   header.prepend(wrapper);
-  if (commercial && nativeButtons) {
+  if (nativeButtons) {
     if (nativeAccount) {
       const account = document.createElement('a');
       account.className = 'ag-header-account';
