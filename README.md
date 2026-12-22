@@ -31,3 +31,7 @@ Prezentačné stránky (úvodná stránka a články typu type-page) používaj�
 ## Služby
 
 V shoptet/sluzby/ je deväť samostatných HTML súborov. Do existujúcej stránky s rovnakou adresou vlož celý obsah príslušného súboru v režime zdrojového HTML. Najprv vlož osem detailov, potom nase-sluzby.html (prehľad). V detailoch je natívny kontaktný formulár #FORM[code=contact]#; JavaScript predvyplní názov služby v prázdnej správe, používateľ ju môže upraviť. Odosielanie a súhlasy zostávajú v Shoptete. Samostatné políčko telefón a výber služby z mock-upu nie sú pridané. Fotogaléria používa jednu existujúcu fotku každej služby, ako v mock-upe. Štyri WebP obrázky sú uložené v assets/images/services/ a štyri fotografie odkazujú na existujúce Shoptet CDN. Pred produkčným prechodom na Shoptet CDN presuň aj WebP súbory a uprav ich URL v HTML. Over všetkých deväť stránok, odkazy, zobrazenie formulárov a doručenie jednej testovacej správy so schválením používateľa.
+
+## Footer
+
+Nahraď samostatné textové bannery v pätičke obsahom zo shoptet/footer/: banner-66.html (značka), banner-69.html (navigácia), banner-72.html (internetový obchod a pôvodné zákaznícke odkazy), banner-75.html (kontakt). Po vložení všetkých štyroch blokov JavaScript presunie zoznam zákazníckych odkazov do spodného riadka spolu s pôvodným ovládaním cookies. Zachováva sa copyright a podpis Shoptetu. Stránka /doprava-a-platba/ v čase kontroly vracia 404; pôvodný odkaz je zachovaný, článok treba obnoviť. E-shop odkazuje na /eshop/.

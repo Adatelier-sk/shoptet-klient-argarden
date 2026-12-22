@@ -139,3 +139,28 @@
     message.dispatchEvent(new Event('input', { bubbles: true }));
   }
 })();
+
+(() => {
+  const footer = document.querySelector('#footer');
+  if (!footer || footer.classList.contains('ag-footer-ready')) return;
+  const blocks = ['.ag-footer-brand', '.ag-footer-nav', '.ag-footer-shop', '.ag-footer-contact'];
+  if (!blocks.every(selector => footer.querySelector(selector))) return;
+  const bottom = footer.querySelector('.footer-bottom');
+  const legal = footer.querySelector('.ag-footer-legal');
+  const copyright = bottom?.querySelector('.copyright');
+  if (!bottom || !legal || !copyright) return;
+  const cookies = copyright.querySelector('.js-cookies-settings');
+  if (cookies) {
+    const item = document.createElement('li');
+    item.append(cookies);
+    legal.append(item);
+  }
+  for (const node of copyright.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE && /Copyright\s+\d{4}/i.test(node.textContent)) {
+      node.textContent = node.textContent.replace(/Copyright\s+/i, '© ');
+      break;
+    }
+  }
+  bottom.append(legal);
+  footer.classList.add('ag-footer-ready');
+})();
