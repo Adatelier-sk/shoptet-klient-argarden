@@ -12,34 +12,48 @@
 })();
 
 (() => {
-  const home = document.querySelector('.in-index');
-  const profile = document.querySelector('#ag-profile');
-  const contact = document.querySelector('#ag-contact');
-  if (!home && !profile && !contact) return;
-  const menu = document.querySelector('#navigation .menu-level-1');
-  if (!menu || menu.querySelector('.ag-jump')) return;
-  const services = menu.querySelector(':scope > .menu-item-785');
-  const shop = menu.querySelector(':scope > .menu-item-705');
-  if (services) menu.prepend(services);
-  if (shop) menu.append(shop);
-  const first = menu.firstElementChild;
-  const about = '/o-nas/';
-  const projects = home ? '#ag-projects' : '/#ag-projects';
-  for (const [label, href] of [['Domov', '/'], ['O nás', about], ['Realizácie', projects]]) {
-    if (href.startsWith('#') && !home?.querySelector(href)) continue;
-    if (label === 'O nás' && menu.querySelector('a[href="/o-nas/"],a[href="/o-nas"]')) continue;
-    if (menu.querySelector('a[href="' + href + '"]')) continue;
-    const li = document.createElement('li');
-    li.className = 'ag-jump';
-    li.setAttribute('role', 'none');
-    const link = document.createElement('a');
-    link.setAttribute('role', 'menuitem');
-    link.href = href;
-    link.textContent = label;
-    if (href === (profile ? '/o-nas/' : contact ? '/kontakty/' : '/')) link.setAttribute('aria-current', 'page');
-    li.append(link);
-    menu.insertBefore(li, href === projects && services ? services.nextElementSibling : first);
+  const body = document.body;
+  const header = document.querySelector('#header');
+  if (!header || !header.querySelector('.navigation-wrapper') || !body.matches('.in-index,.type-page') || body.classList.contains('ordering-process') || header.querySelector('#ag-site-header')) return;
+  const links = [
+    ['Domov', '/'],
+    ['O nás', '/o-nas/'],
+    ['Služby', '/nase-sluzby/'],
+    ['Realizácie', '/realizacie/'],
+    ['Požičovňa', '/pozicovna-naradia/'],
+    ['Kontakt', '/kontakty/']
+  ];
+  const pathname = location.pathname.replace(/\/+$/, '') || '/';
+  const servicePaths = ['/realizacia-zahrad','/terenne-upravy','/travniky','/zavlahove-systemy','/jazierka-a-vodne-prvky','/zelene-strechy','/3d-navrhy-a-vizualizacie','/udrzba-zahrad'];
+  const arrow = '<svg class="ag-header-shop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  function navLinks() {
+    return links.map(([label, href]) => {
+      const active = pathname === (href.replace(/\/+$/, '') || '/') || href === '/nase-sluzby/' && servicePaths.includes(pathname);
+      return '<a href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' + label + '</a>';
+    }).join('');
   }
+  const wrapper = document.createElement('div');
+  wrapper.id = 'ag-site-header';
+  wrapper.innerHTML = '<div class="ag-header-row"><a href="/" class="ag-header-brand">AR GARDEN</a><nav class="ag-header-nav" aria-label="Hlavná navigácia">' + navLinks() + '</nav><div class="ag-header-actions"><a class="ag-header-shop" href="/eshop/">E-shop' + arrow + '</a><button type="button" class="ag-header-toggle" aria-expanded="false" aria-controls="ag-mobile-navigation" aria-label="Otvoriť menu"><svg class="ag-header-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="ag-header-menu" d="M4 6h16M4 12h16M4 18h16"/><path class="ag-header-close" d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><nav id="ag-mobile-navigation" class="ag-header-mobile" aria-label="Mobilná navigácia" hidden>' + navLinks() + '<a class="ag-header-shop" href="/eshop/">Prejsť do E-shopu' + arrow + '</a></nav>';
+  const toggle = wrapper.querySelector('.ag-header-toggle');
+  const mobile = wrapper.querySelector('#ag-mobile-navigation');
+  function setOpen(open, restoreFocus = false) {
+    mobile.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Zavrieť menu' : 'Otvoriť menu');
+    if (restoreFocus) toggle.focus();
+  }
+  toggle.addEventListener('click', () => setOpen(mobile.hidden));
+  mobile.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !mobile.hidden) setOpen(false, true);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!mobile.hidden && !wrapper.contains(event.target)) setOpen(false);
+  });
+  matchMedia('(min-width:1024px)').addEventListener('change', event => { if (event.matches) setOpen(false); });
+  header.prepend(wrapper);
+  body.classList.add('ag-header-ready');
 })();
 
 (() => {

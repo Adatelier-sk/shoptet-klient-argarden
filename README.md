@@ -23,3 +23,7 @@ Vytvor stránku O nás s adresou /o-nas/ a vlož shoptet/o-nas.html do zdrojové
 ## Kontakty
 
 Na existujúcej stránke /kontakty/ nahraď celý HTML obsah súborom shoptet/kontakty.html. Značka #FORM[code=contact]# vloží natívny formulár Shoptetu vrátane súhlasu a validácie. Telefón a adresa sú prevzaté z doterajšej stránky. Po vložení skontroluj vykreslenie a prijatie testovacej správy so schválením používateľa.
+
+## Hlavička
+
+Prezentačné stránky (úvodná stránka a články typu type-page) používajú hlavičku podľa mock-upu s textovým logom, šiestimi položkami, tlačidlom E-shop a mobilným menu. Odkazy smerujú na existujúce Shoptet adresy vrátane /realizacie/. Tlačidlo E-shop vedie na /eshop/ v rovnakej karte. Kategórie, produkty, vyhľadávanie, košík a objednávka majú naďalej natívnu nákupnú navigáciu Classic. Pôvodný header aj horná lišta zostávajú v DOM; na prezentačných stránkach sa skryjú až po vytvorení novej navigácie.
