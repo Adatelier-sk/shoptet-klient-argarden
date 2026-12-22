@@ -294,3 +294,46 @@
   (info.querySelector('.add-to-cart') || info.querySelector('.p-final-price-wrapper'))?.after(button);
   calculate();
 })();
+
+(() => {
+  if (!document.body.matches('.in-pozicovna-naradia.type-category')) return;
+  function updateRentalCards() {
+    document.querySelectorAll('#products .p').forEach(card => {
+      const info = card.querySelector('.p-in-in');
+      const name = info?.querySelector('a.name[href]');
+      const tools = card.querySelector('.p-tools');
+      const price = card.querySelector('.price-final');
+      const flag = card.querySelector('.flag-prenajom');
+      if (!name || !tools) return;
+      const status = info.querySelector('.ratings-wrapper');
+      if (status) {
+        status.classList.add('ag-rental-card-status');
+        if (info.firstElementChild !== status) info.prepend(status);
+        if (flag && !status.contains(flag)) {
+          flag.textContent = 'Prenájom';
+          status.prepend(flag);
+        }
+      }
+      const description = card.querySelector('.p-desc');
+      if (description && !info.contains(description)) info.append(description);
+      if (flag && price && !price.querySelector('.pr-list-unit,.ag-rental-unit') && !/\/\s*deň/i.test(price.textContent) && /€/.test(price.textContent)) {
+        const unit = document.createElement('span');
+        unit.className = 'ag-rental-unit';
+        unit.textContent = ' / deň';
+        price.append(unit);
+      }
+      if (!tools.querySelector('.ag-rental-card-detail')) {
+        const original = [...tools.querySelectorAll('a[href]')].find(a => a.href === name.href);
+        const link = original || document.createElement('a');
+        link.classList.add('ag-rental-card-detail');
+        link.href = name.href;
+        link.setAttribute('aria-label', 'Detail: ' + name.textContent.trim());
+        link.textContent = 'Detail';
+        if (!original) tools.append(link);
+      }
+      card.classList.add('ag-rental-card-ready');
+    });
+  }
+  updateRentalCards();
+  ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded','ShoptetDOMContentChanged'].forEach(event => document.addEventListener(event, updateRentalCards));
+})();
