@@ -814,3 +814,4 @@ body.ag-header-commerce #ag-site-header .cart-price {display:inline-block!import
 .btn.btn-cart, .btn.btn-conversion, a.btn.btn-cart, a.btn.btn-conversion{background-color: #1a3a2a;border-color: #1a3a2a;}
 .btn.btn-cart:hover, .btn.btn-conversion:hover, a.btn.btn-cart:hover, a.btn.btn-conversion:hover {background-color: #12291E;border-color: #12291E;}
 .order-summary-item.price{border-top-color: #1a3a2a;}
+.remove-item:hover:before{color: #1a3a2a;}
