@@ -4,7 +4,7 @@ Spusti npm install a npm run build (Python 3, Node a esbuild). Pred publikovaní
 
 ## Testovacia titulná strana
 
-Ulož si pôvodné HTML. V editore uprav len hash existujúcich odkazov podľa head.html a body.html. Predošlá verzia bded3e89527364241ec72218f7f7c9300f3cf369. Pri návrate obnov aj pôvodný obsah bannerov.
+Ulož si pôvodné HTML. V editore uprav len hash existujúcich odkazov podľa head.html a body.html. Predošlá verzia f58924d5b7631e716ea568f4dbb2d335c6121cf2. Pri návrate obnov aj pôvodný obsah bannerov.
 
 Všetky HTML súbory nižšie sú v shoptet/. V editore zdrojového HTML vždy nahrádzajú celý obsah konkrétneho bloku.
 
@@ -26,7 +26,7 @@ Na existujúcej stránke /kontakty/ nahraď celý HTML obsah súborom shoptet/ko
 
 ## Hlavička
 
-Všetky stránky so štandardným headerom Classic používajú rovnakú hlavnú navigáciu podľa mock-upu (vrátane požičovne, kategórií, detailov produktov, vyhľadávania a košíka). E-shop (/eshop/) je medzi Domov a O nás; lupa na všetkých stránkach otvára pôvodný vyhľadávací formulár. Na nákupných stránkach je pôvodný košík a odkaz na účet v hlavnom riadku. Ak stránka objednávkového procesu nemá štandardnú navigation-wrapper, zachováva sa systémová hlavička. Pri nasadení over živé vyhľadávanie, účet, košík a objednávkové kroky.
+Všetky stránky so štandardným headerom Classic používajú rovnakú hlavnú navigáciu podľa mock-upu (vrátane požičovne, kategórií, detailov produktov, vyhľadávania a košíka). E-shop (/eshop/) je medzi Domov a O nás; lupa na všetkých stránkach otvára pôvodný vyhľadávací formulár vycentrovaný pod hlavným riadkom. Na všetkých stránkach so štandardným headerom je pôvodný košík (aj prázdny) a odkaz na účet v hlavnom riadku; na mobile sa zobrazujú ako ikony. Ak stránka objednávkového procesu nemá štandardnú navigation-wrapper, zachováva sa systémová hlavička. Pri nasadení over živé vyhľadávanie, účet, košík a objednávkové kroky.
 
 ## Služby
 
