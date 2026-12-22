@@ -5,13 +5,13 @@ Pred zmenami si ulož pôvodný obsah. V HEAD a BODY vymeň iba hash v existujú
 ## HEAD
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Adatelier-sk/shoptet-klient-argarden@27e73ea0fb7c094083d61afd732f0aa7bd7af501/dist/style.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Adatelier-sk/shoptet-klient-argarden@00f6fb72e17c1e99eea057d05109cbe750ae613c/dist/style.min.css">
 ```
 
 ## BODY
 
 ```html
-<script defer src="https://cdn.jsdelivr.net/gh/Adatelier-sk/shoptet-klient-argarden@27e73ea0fb7c094083d61afd732f0aa7bd7af501/dist/script.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/Adatelier-sk/shoptet-klient-argarden@00f6fb72e17c1e99eea057d05109cbe750ae613c/dist/script.min.js"></script>
 ```
 
 ## Carousel – druhý textový banner
