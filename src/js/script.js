@@ -19,10 +19,12 @@
   const commercial = !body.matches('.in-index,.type-page') || body.classList.contains('ordering-process');
   const nativeTop = nativeHeader.querySelector('.header-top');
   const nativeSearch = nativeTop?.querySelector('.search form');
+  const searchPanel = nativeSearch?.closest('.search');
   const nativeAccount = nativeHeader.querySelector('.navigationActions a[href]');
-  const nativeCart = nativeTop?.querySelector('a.cart-count');
+  const nativeButtons = nativeTop?.querySelector('.navigation-buttons');
   const links = [
     ['Domov', '/'],
+    ['E-shop', '/eshop/'],
     ['O nás', '/o-nas/'],
     ['Služby', '/nase-sluzby/'],
     ['Realizácie', '/realizacie/'],
@@ -31,7 +33,6 @@
   ];
   const pathname = location.pathname.replace(/\/+$/, '') || '/';
   const servicePaths = ['/realizacia-zahrad','/terenne-upravy','/travniky','/zavlahove-systemy','/jazierka-a-vodne-prvky','/zelene-strechy','/3d-navrhy-a-vizualizacie','/udrzba-zahrad'];
-  const arrow = '<svg class="ag-header-shop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
   function navLinks() {
     return links.map(([label, href]) => {
       const active = pathname === (href.replace(/\/+$/, '') || '/') || href === '/nase-sluzby/' && servicePaths.includes(pathname) || href === '/pozicovna-naradia/' && body.classList.contains('in-pozicovna-naradia');
@@ -40,36 +41,52 @@
   }
   const wrapper = document.createElement('div');
   wrapper.id = 'ag-site-header';
-  wrapper.innerHTML = '<div class="ag-header-row"><a href="/" class="ag-header-brand">AR GARDEN</a><nav class="ag-header-nav" aria-label="Hlavná navigácia">' + navLinks() + '</nav><div class="ag-header-actions"><a class="ag-header-shop" href="/eshop/">E-shop' + arrow + '</a><button type="button" class="ag-header-toggle" aria-expanded="false" aria-controls="ag-mobile-navigation" aria-label="Otvoriť menu"><svg class="ag-header-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="ag-header-menu" d="M4 6h16M4 12h16M4 18h16"/><path class="ag-header-close" d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><nav id="ag-mobile-navigation" class="ag-header-mobile" aria-label="Mobilná navigácia" hidden>' + navLinks() + '<a class="ag-header-shop" href="/eshop/">Prejsť do E-shopu' + arrow + '</a></nav>';
+  const searchButton = searchPanel ? '<button type="button" class="ag-header-search" aria-expanded="false" aria-controls="ag-header-search-panel" aria-label="Otvoriť vyhľadávanie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg></button>' : '';
+  wrapper.innerHTML = '<div class="ag-header-row"><a href="/" class="ag-header-brand">AR GARDEN</a><nav class="ag-header-nav" aria-label="Hlavná navigácia">' + navLinks() + '</nav><div class="ag-header-actions">' + searchButton + '<button type="button" class="ag-header-toggle" aria-expanded="false" aria-controls="ag-mobile-navigation" aria-label="Otvoriť menu"><svg class="ag-header-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="ag-header-menu" d="M4 6h16M4 12h16M4 18h16"/><path class="ag-header-close" d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><nav id="ag-mobile-navigation" class="ag-header-mobile" aria-label="Mobilná navigácia" hidden>' + navLinks() + '</nav>';
   const toggle = wrapper.querySelector('.ag-header-toggle');
   const mobile = wrapper.querySelector('#ag-mobile-navigation');
+  const searchToggle = wrapper.querySelector('.ag-header-search');
+  if (searchPanel) searchPanel.id = 'ag-header-search-panel';
+  function setSearch(open, restoreFocus = false) {
+    if (!searchToggle) return;
+    if (open) setOpen(false);
+    body.classList.toggle('ag-header-search-open', open);
+    searchToggle.setAttribute('aria-expanded', String(open));
+    searchToggle.setAttribute('aria-label', open ? 'Zavrieť vyhľadávanie' : 'Otvoriť vyhľadávanie');
+    if (open) nativeSearch.querySelector('input[type="search"],input[name="string"]')?.focus({preventScroll:true});
+    else if (restoreFocus) searchToggle.focus();
+  }
   function setOpen(open, restoreFocus = false) {
+    if (open) setSearch(false);
     mobile.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Zavrieť menu' : 'Otvoriť menu');
     if (restoreFocus) toggle.focus();
   }
   toggle.addEventListener('click', () => setOpen(mobile.hidden));
+  searchToggle?.addEventListener('click', () => setSearch(!body.classList.contains('ag-header-search-open')));
   mobile.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !mobile.hidden) setOpen(false, true);
+    if (event.key !== 'Escape') return;
+    if (!mobile.hidden) setOpen(false, true);
+    else if (body.classList.contains('ag-header-search-open')) setSearch(false, true);
   });
   document.addEventListener('pointerdown', event => {
     if (!mobile.hidden && !wrapper.contains(event.target)) setOpen(false);
+    if (body.classList.contains('ag-header-search-open') && !header.contains(event.target)) setSearch(false);
   });
-  matchMedia('(min-width:1024px)').addEventListener('change', event => { if (event.matches) setOpen(false); });
+  matchMedia('(min-width:1200px)').addEventListener('change', event => { if (event.matches) setOpen(false); });
   header.prepend(wrapper);
-  if (commercial && nativeTop && (nativeSearch || nativeCart || nativeAccount)) {
+  if (commercial && nativeButtons) {
     if (nativeAccount) {
       const account = document.createElement('a');
       account.className = 'ag-header-account';
       account.href = nativeAccount.href;
       account.rel = 'nofollow';
       account.textContent = nativeAccount.textContent.trim() || 'Môj účet';
-      const buttons = nativeTop.querySelector('.navigation-buttons');
-      if (buttons) buttons.prepend(account);
-      else nativeTop.append(account);
+      nativeButtons.prepend(account);
     }
+    toggle.before(nativeButtons);
     body.classList.add('ag-header-commerce');
   }
   body.classList.add('ag-header-ready');

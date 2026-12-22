@@ -26,7 +26,7 @@ Na existujúcej stránke /kontakty/ nahraď celý HTML obsah súborom shoptet/ko
 
 ## Hlavička
 
-Všetky stránky so štandardným headerom Classic používajú rovnakú hlavnú navigáciu podľa mock-upu (vrátane požičovne, kategórií, detailov produktov, vyhľadávania a košíka). Na nákupných stránkach je pod ňou kompaktný riadok s pôvodným vyhľadávacím formulárom, pôvodným ovládaním košíka a odkazom na účet prevzatým z natívnej navigácie. Tlačidlo E-shop vedie na /eshop/. Ak stránka objednávkového procesu nemá štandardnú navigation-wrapper, zachováva sa systémová hlavička. Pri nasadení over živé vyhľadávanie, účet, košík a objednávkové kroky.
+Všetky stránky so štandardným headerom Classic používajú rovnakú hlavnú navigáciu podľa mock-upu (vrátane požičovne, kategórií, detailov produktov, vyhľadávania a košíka). E-shop (/eshop/) je medzi Domov a O nás; lupa na všetkých stránkach otvára pôvodný vyhľadávací formulár. Na nákupných stránkach je pôvodný košík a odkaz na účet v hlavnom riadku. Ak stránka objednávkového procesu nemá štandardnú navigation-wrapper, zachováva sa systémová hlavička. Pri nasadení over živé vyhľadávanie, účet, košík a objednávkové kroky.
 
 ## Služby
 
