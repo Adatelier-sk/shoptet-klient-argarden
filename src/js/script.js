@@ -127,3 +127,15 @@
   if (window.jQuery?.fn?.carousel) setup();
   else window.addEventListener('load', setup, { once: true });
 })();
+
+(() => {
+  const page = document.querySelector('#ag-service-detail');
+  const message = page?.querySelector('#formContact textarea[name="message"]');
+  const title = page?.querySelector('.ag-service-hero h2')?.textContent.trim();
+  if (!message || !title || page.dataset.agInquiryReady) return;
+  page.dataset.agInquiryReady = 'true';
+  if (!message.value.trim()) {
+    message.value = 'Mám záujem o službu: ' + title + '.\n\n';
+    message.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+})();
