@@ -14,7 +14,13 @@
 (() => {
   const body = document.body;
   const header = document.querySelector('#header');
-  if (!header || !header.querySelector('.navigation-wrapper') || !body.matches('.in-index,.type-page') || body.classList.contains('ordering-process') || header.querySelector('#ag-site-header')) return;
+  const nativeHeader = header?.querySelector('.navigation-wrapper');
+  if (!nativeHeader || header.querySelector('#ag-site-header')) return;
+  const commercial = !body.matches('.in-index,.type-page') || body.classList.contains('ordering-process');
+  const nativeTop = nativeHeader.querySelector('.header-top');
+  const nativeSearch = nativeTop?.querySelector('.search form');
+  const nativeAccount = nativeHeader.querySelector('.navigationActions a[href]');
+  const nativeCart = nativeTop?.querySelector('a.cart-count');
   const links = [
     ['Domov', '/'],
     ['O nás', '/o-nas/'],
@@ -28,7 +34,7 @@
   const arrow = '<svg class="ag-header-shop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
   function navLinks() {
     return links.map(([label, href]) => {
-      const active = pathname === (href.replace(/\/+$/, '') || '/') || href === '/nase-sluzby/' && servicePaths.includes(pathname);
+      const active = pathname === (href.replace(/\/+$/, '') || '/') || href === '/nase-sluzby/' && servicePaths.includes(pathname) || href === '/pozicovna-naradia/' && body.classList.contains('in-pozicovna-naradia');
       return '<a href="' + href + '"' + (active ? ' aria-current="page"' : '') + '>' + label + '</a>';
     }).join('');
   }
@@ -53,6 +59,19 @@
   });
   matchMedia('(min-width:1024px)').addEventListener('change', event => { if (event.matches) setOpen(false); });
   header.prepend(wrapper);
+  if (commercial && nativeTop && (nativeSearch || nativeCart || nativeAccount)) {
+    if (nativeAccount) {
+      const account = document.createElement('a');
+      account.className = 'ag-header-account';
+      account.href = nativeAccount.href;
+      account.rel = 'nofollow';
+      account.textContent = nativeAccount.textContent.trim() || 'Môj účet';
+      const buttons = nativeTop.querySelector('.navigation-buttons');
+      if (buttons) buttons.prepend(account);
+      else nativeTop.append(account);
+    }
+    body.classList.add('ag-header-commerce');
+  }
   body.classList.add('ag-header-ready');
 })();
 

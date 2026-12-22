@@ -26,7 +26,7 @@ Na existujúcej stránke /kontakty/ nahraď celý HTML obsah súborom shoptet/ko
 
 ## Hlavička
 
-Prezentačné stránky (úvodná stránka a články typu type-page) používajú hlavičku podľa mock-upu s textovým logom, šiestimi položkami, tlačidlom E-shop a mobilným menu. Odkazy smerujú na existujúce Shoptet adresy vrátane /realizacie/. Tlačidlo E-shop vedie na /eshop/ v rovnakej karte. Kategórie, produkty, vyhľadávanie, košík a objednávka majú naďalej natívnu nákupnú navigáciu Classic. Pôvodný header aj horná lišta zostávajú v DOM; na prezentačných stránkach sa skryjú až po vytvorení novej navigácie.
+Všetky stránky so štandardným headerom Classic používajú rovnakú hlavnú navigáciu podľa mock-upu (vrátane požičovne, kategórií, detailov produktov, vyhľadávania a košíka). Na nákupných stránkach je pod ňou kompaktný riadok s pôvodným vyhľadávacím formulárom, pôvodným ovládaním košíka a odkazom na účet prevzatým z natívnej navigácie. Tlačidlo E-shop vedie na /eshop/. Ak stránka objednávkového procesu nemá štandardnú navigation-wrapper, zachováva sa systémová hlavička. Pri nasadení over živé vyhľadávanie, účet, košík a objednávkové kroky.
 
 ## Služby
 
