@@ -313,18 +313,30 @@
 })();
 
 (() => {
-  if (!document.body.matches('.in-pozicovna-naradia.type-category')) return;
-  function updateRentalCards() {
+  if (!document.body.matches('.type-category')) return;
+  const rental = document.body.classList.contains('in-pozicovna-naradia');
+  function updateCatalog() {
+    if (!rental) {
+      const categories = document.querySelector('#content .sidebar .box-categories');
+      if (categories && !categories.closest('.ag-catalog-categories')) {
+        const details = document.createElement('details');
+        details.className = 'ag-catalog-categories';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Kategórie';
+        categories.before(details);
+        details.append(summary, categories);
+      }
+    }
     document.querySelectorAll('#products .p').forEach(card => {
       const info = card.querySelector('.p-in-in');
       const name = info?.querySelector('a.name[href]');
       const tools = card.querySelector('.p-tools');
       const price = card.querySelector('.price-final');
-      const flag = card.querySelector('.flag-prenajom');
+      const flag = rental && card.querySelector('.flag-prenajom');
       if (!name || !tools) return;
       const status = info.querySelector('.ratings-wrapper');
       if (status) {
-        status.classList.add('ag-rental-card-status');
+        status.classList.add('ag-catalog-card-status');
         if (info.firstElementChild !== status) info.prepend(status);
         if (flag && !status.contains(flag)) {
           flag.textContent = 'Prenájom';
@@ -333,6 +345,7 @@
       }
       const description = card.querySelector('.p-desc');
       if (description && !info.contains(description)) info.append(description);
+      if (!rental) return;
       if (flag && price && !price.querySelector('.pr-list-unit,.ag-rental-unit') && !/\/\s*deň/i.test(price.textContent) && /€/.test(price.textContent)) {
         const unit = document.createElement('span');
         unit.className = 'ag-rental-unit';
@@ -351,6 +364,6 @@
       card.classList.add('ag-rental-card-ready');
     });
   }
-  updateRentalCards();
-  ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded','ShoptetDOMContentChanged'].forEach(event => document.addEventListener(event, updateRentalCards));
+  updateCatalog();
+  ['ShoptetDOMPageContentLoaded','ShoptetDOMPageMoreProductsLoaded','ShoptetDOMContentChanged'].forEach(event => document.addEventListener(event, updateCatalog));
 })();
