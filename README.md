@@ -4,7 +4,7 @@ Spusti npm install a npm run build (Python 3, Node a esbuild). Pred publikovaní
 
 ## Testovacia titulná strana
 
-Ulož si pôvodné HTML. V editore uprav len hash existujúcich odkazov podľa head.html a body.html. Predošlá verzia 452749f61561d7dc67ebaaf8e694df18429923ea. Pri návrate obnov aj pôvodný obsah bannerov.
+Ulož si pôvodné HTML. V editore uprav len hash existujúcich odkazov podľa head.html a body.html. Predošlá verzia d40e1a3603212755e83e02b2bd67ff95df47e0a3. Pri návrate obnov aj pôvodný obsah bannerov.
 
 Všetky HTML súbory nižšie sú v shoptet/. V editore zdrojového HTML vždy nahrádzajú celý obsah konkrétneho bloku.
 
@@ -27,3 +27,7 @@ Na existujúcej stránke /kontakty/ nahraď celý HTML obsah súborom shoptet/ko
 ## Hlavička
 
 Prezentačné stránky (úvodná stránka a články typu type-page) používajú hlavičku podľa mock-upu s textovým logom, šiestimi položkami, tlačidlom E-shop a mobilným menu. Odkazy smerujú na existujúce Shoptet adresy vrátane /realizacie/. Tlačidlo E-shop vedie na /eshop/ v rovnakej karte. Kategórie, produkty, vyhľadávanie, košík a objednávka majú naďalej natívnu nákupnú navigáciu Classic. Pôvodný header aj horná lišta zostávajú v DOM; na prezentačných stránkach sa skryjú až po vytvorení novej navigácie.
+
+## Služby
+
+V shoptet/sluzby/ je deväť samostatných HTML súborov. Do existujúcej stránky s rovnakou adresou vlož celý obsah príslušného súboru v režime zdrojového HTML. Najprv vlož osem detailov, potom nase-sluzby.html (prehľad). V detailoch je natívny kontaktný formulár #FORM[code=contact]#; JavaScript predvyplní názov služby v prázdnej správe, používateľ ju môže upraviť. Odosielanie a súhlasy zostávajú v Shoptete. Samostatné políčko telefón a výber služby z mock-upu nie sú pridané. Fotogaléria používa jednu existujúcu fotku každej služby, ako v mock-upe. Štyri WebP obrázky sú uložené v assets/images/services/ a štyri fotografie odkazujú na existujúce Shoptet CDN. Pred produkčným prechodom na Shoptet CDN presuň aj WebP súbory a uprav ich URL v HTML. Over všetkých deväť stránok, odkazy, zobrazenie formulárov a doručenie jednej testovacej správy so schválením používateľa.
