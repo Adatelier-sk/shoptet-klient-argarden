@@ -4,7 +4,7 @@ Spusti npm install a npm run build (Python 3, Node a esbuild). Pred publikovaní
 
 ## Testovacia titulná strana
 
-Ulož si pôvodné HTML. V editore uprav len hash existujúcich odkazov podľa head.html a body.html. Predošlá verzia 08d45529dab745771ced4e06bfa9b4cc685a9c4a. Pri návrate obnov aj pôvodný obsah bannerov.
+Ulož si pôvodné HTML. V editore uprav len hash existujúcich odkazov podľa head.html a body.html. Predošlá verzia bded3e89527364241ec72218f7f7c9300f3cf369. Pri návrate obnov aj pôvodný obsah bannerov.
 
 Všetky HTML súbory nižšie sú v shoptet/. V editore zdrojového HTML vždy nahrádzajú celý obsah konkrétneho bloku.
 
@@ -48,4 +48,4 @@ Všetky štandardné produktové detaily Classic používajú natívnu galériu,
 
 Požičovňa má celoplošný trojstĺpcový katalóg (2/1 stĺpec na menších šírkach), natívne ceny a dostupnosť, fotografie v pomere 4:3 a odkaz Detail namiesto priameho pridania do košíka z výpisu. Natívny nákupný formulár zostáva na detaile. Cenový filter a radenie zostávajú v Shoptete. Všetkých 28 produktov malo pri kontrole jednotku deň; prípona sa dopĺňa pri príznaku prenájom, iba ak ju Shoptet sám nezobrazí. Pri zmene sortimentu udržuj jednotky prenajímaných produktov konzistentné. Krátke popisy zapni v Nastavenia → Produkty → Zobrazenie → Zobrazenie kategórií; štýly a presun existujúceho .p-desc sú pripravené. Neťaháme popisy z jednotlivých detailov pri vykreslení katalógu. Skript sa znovu inicializuje na natívne udalosti načítania produktov; platí aj na ďalších stranách bez úvodného HTML.
 
-Kategórie E-shopu používajú rovnaký katalógový layout ako požičovňa (3/2/1 stĺpce). Predajné ceny, dostupnosť, príznaky, formuláre košíka a odkazy zostávajú natívne; režim prenájmu sa aplikuje výlučne v kategórii požičovne. Podkategórie sú samostatné obrazové karty a strom kategórií je rozbaľovací.
+Kategórie E-shopu používajú rovnaký katalógový layout ako požičovňa (3/2/1 stĺpce). Predajné ceny, dostupnosť, príznaky, formuláre košíka a odkazy zostávajú natívne; režim prenájmu sa aplikuje výlučne v kategórii požičovne. Podkategórie sú kompaktné vodorovné karty s obrázkom 80 × 80 px, názvom a šípkou (3/2/1 stĺpce). Strom kategórií je rozbaľovací.
